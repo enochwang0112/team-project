@@ -1,4 +1,4 @@
-# Chess.com Game Analyzer
+# Project Name
 
 ## Team Information
 
@@ -14,25 +14,26 @@
 
 ### Domain
 
-Chess Game Analyzer is a Java Swing app that helps chess players learn from their past games. Players import their games from Chess.com, replay them move by move, and use a chess engine to evaluate positions and classify every move in a full game. A statistics view shows results by colour and time control.
-
+[Project description]
+ 
 ---
 
 ## User Stories
 
 ### User Story 1
 As a chess player, I want to import my recent games by entering my Chess.com account, showing the basic information of the matches, so that I can track and analyze them.
-
 ### User Story 2
 As a chess player, I want to step through one of my games move by move on a board, so that I can see how the game unfolded and revisit key moments.
 
 ### User Story 3
+
 As a chess player, I want to ask an engine to evaluate the position I am looking at and suggest the best move, so that I can understand what I should have played.
 
 ### User Story 4
 As a chess player, I want the app to review an entire game and classify my moves, so that I can see how many good and bad moves I did.
 
 ### User Story 5
+ 
 As a chess player, I want to see statistics about my games, such as time control, most used openings and win rates per color, so I can find patterns in my strengths and weaknesses and find areas of improvement.
 
 ## Use Cases
@@ -139,11 +140,11 @@ As a chess player, I want to see statistics about my games, such as time control
 
 | Team Member | MVP Use Case |
 |-------------|--------------|
-| Enoch Wang      | Use Case 1: Import games |
-| Caleb Chang     | Use Case 2: Replay a game |
-| Ryan Chan       | Use Case 3: Evaluate a position |
-| Levi He         | Use Case 4: Review a full game |
-| Samuele Bonardi | Use Case 5: View player statistics |
+| Enoch Wang  | Use Case     |
+| Caleb Chang | Use Case     |
+| Ryan Chan   | Use Case     |
+| Levi He     | Use Case     |
+| Samuele Bonardi | Use Case     |
  
 ---
 
@@ -159,19 +160,11 @@ As a chess player, I want to see statistics about my games, such as time control
 
 ## API Usage
 
-**API Name:** Chess.com Published-Data API
+**API Name:**
 
-**Documentation:** [Link](https://www.chess.com/news/view/published-data-api)
-
-**How it is used in the program:**
-- Fetches a player's monthly game archives for Use Case 1.
-
-**API Name:** Stockfish Online API
-
-**Documentation:** [Link](https://stockfish.online/)
+**Documentation:** [Link](https://example.com)
 
 **How it is used in the program:**
-- Sends a position in FEN and receives an evaluation and best move for Use Cases 3 and 4.
  
 ---
 
