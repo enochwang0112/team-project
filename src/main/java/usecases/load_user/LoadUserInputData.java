@@ -1,6 +1,6 @@
 package usecases.load_user;
 
-public class LoadUserInputData {
+public final class LoadUserInputData {
     private final String username;
 
     public LoadUserInputData(final String username) {

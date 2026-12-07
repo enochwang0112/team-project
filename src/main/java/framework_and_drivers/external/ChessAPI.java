@@ -14,7 +14,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 
-public class ChessAPI implements IChessRepo, IUserProfileRepo {
+public final class ChessAPI implements IChessRepo, IUserProfileRepo {
     private static final int REQUEST_TIMEOUT_SECONDS = 10;
     /** Finds the move list that follows the game's Link header in the PGN. */
     private static final String PGN_MOVES_REGEX =

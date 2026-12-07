@@ -2,7 +2,7 @@ package interface_adapters.game_eval;
 
 import java.util.ArrayList;
 
-public class GameEvalViewModel {
+public final class GameEvalViewModel {
     private final ArrayList<GameEvalViewModelListener> listeners =
             new ArrayList<>();
     private final GameEvalState state;

@@ -2,7 +2,7 @@ package interface_adapters.load.month_list;
 
 import java.util.ArrayList;
 
-public class MonthListViewModel {
+public final class MonthListViewModel {
     private final ArrayList<MonthListViewModelListener> listeners =
             new ArrayList<>();
 

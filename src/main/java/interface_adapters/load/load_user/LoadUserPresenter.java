@@ -3,7 +3,7 @@ package interface_adapters.load.load_user;
 import usecases.load_user.LoadUserOutputBoundary;
 import usecases.load_user.LoadUserOutputData;
 
-public class LoadUserPresenter implements LoadUserOutputBoundary {
+public final class LoadUserPresenter implements LoadUserOutputBoundary {
     private final LoadUserViewModel viewModel;
 
     public LoadUserPresenter(final LoadUserViewModel viewModel) {

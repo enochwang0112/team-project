@@ -8,7 +8,7 @@ import javax.swing.JSplitPane;
 import java.awt.Color;
 import java.awt.Dimension;
 
-public class AnalysisBar extends JSplitPane
+public final class AnalysisBar extends JSplitPane
         implements GameEvalViewModelListener {
     /** Evaluation (in pawns) at which the bar is completely filled. */
     private static final double MAX_EVAL = 10.0;

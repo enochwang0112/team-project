@@ -2,7 +2,7 @@ package interface_adapters.board;
 
 import java.awt.Color;
 
-public class BoardGameState {
+public final class BoardGameState {
     private final int squareSize = 60;
     private final int pieceSize = 40;
     private final Color lightColor = new Color(240, 217, 181);

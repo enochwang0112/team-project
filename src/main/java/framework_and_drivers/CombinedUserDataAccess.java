@@ -6,7 +6,7 @@ import usecases.storage_interfaces.IGameDataAccess;
 
 import java.util.ArrayList;
 
-public class CombinedUserDataAccess implements IChessRepo {
+public final class CombinedUserDataAccess implements IChessRepo {
     private final IChessRepo localRepo;
     private final IChessRepo remoteRepo;
     private final IGameDataAccess gameDataAccess;

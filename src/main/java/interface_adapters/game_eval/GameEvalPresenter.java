@@ -3,7 +3,7 @@ package interface_adapters.game_eval;
 import usecases.evaluate_position.EvaluatePositionOutputBoundary;
 import usecases.evaluate_position.EvaluatePositionOutputData;
 
-public class GameEvalPresenter implements EvaluatePositionOutputBoundary {
+public final class GameEvalPresenter implements EvaluatePositionOutputBoundary {
     private GameEvalViewModel viewModel;
 
     public GameEvalPresenter(final GameEvalViewModel viewModel) {

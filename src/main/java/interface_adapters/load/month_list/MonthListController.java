@@ -2,7 +2,7 @@ package interface_adapters.load.month_list;
 
 import usecases.load_games_list.LoadGamesListInputBoundary;
 
-public class MonthListController {
+public final class MonthListController {
     private final LoadGamesListInputBoundary loadGamesListInteractor;
 
     public MonthListController(

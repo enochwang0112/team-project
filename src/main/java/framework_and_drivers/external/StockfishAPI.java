@@ -10,7 +10,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-public class StockfishAPI implements IComputerEvaluation {
+public final class StockfishAPI implements IComputerEvaluation {
     private static final double MATE_EVAL = 10.0;
     private static final int REQUEST_TIMEOUT_SECONDS = 20;
 

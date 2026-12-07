@@ -10,7 +10,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 
-public class GameMoveScroller extends JPanel {
+public final class GameMoveScroller extends JPanel {
     private static final int BUTTON_GAP = 10;
     private static final int BUTTON_WIDTH = 90;
     private static final int BUTTON_HEIGHT = 35;

@@ -4,7 +4,7 @@ import interface_adapters.DefaultViewstate;
 
 import java.awt.Dimension;
 
-public class MonthListState extends DefaultViewstate {
+public final class MonthListState extends DefaultViewstate {
     private String[] months;
     private final String monthInfoText = "Select Month";
     private final Dimension size = new Dimension(210, 32);

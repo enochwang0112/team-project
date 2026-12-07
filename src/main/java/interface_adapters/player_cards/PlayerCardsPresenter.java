@@ -3,7 +3,8 @@ package interface_adapters.player_cards;
 import usecases.load_player_cards.LoadPlayerCardsOutputBoundary;
 import usecases.load_player_cards.LoadPlayerCardsOutputData;
 
-public class PlayerCardsPresenter implements LoadPlayerCardsOutputBoundary {
+public final class PlayerCardsPresenter
+        implements LoadPlayerCardsOutputBoundary {
     private PlayerCardsViewModel viewModel;
 
     public PlayerCardsPresenter(final PlayerCardsViewModel viewModel) {

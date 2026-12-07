@@ -2,7 +2,7 @@ package usecases.load_month_list;
 
 import java.util.ArrayList;
 
-public class LoadMonthListInputData {
+public final class LoadMonthListInputData {
     private final ArrayList<String> monthList;
     private final boolean forceFail;
 

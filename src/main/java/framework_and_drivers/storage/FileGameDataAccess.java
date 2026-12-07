@@ -24,7 +24,7 @@ import java.util.Locale;
  *
  * <p>The last user loaded is kept in {@code last_user.txt} in the same folder.
  */
-public class FileGameDataAccess implements IGameDataAccess, IChessRepo {
+public final class FileGameDataAccess implements IGameDataAccess, IChessRepo {
     private static final String FIELD_SEPARATOR = "\t";
     private static final String FEN_SEPARATOR = "|";
     private static final int FIELD_COUNT = 6;

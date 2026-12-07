@@ -1,6 +1,6 @@
 package interface_adapters.game_eval;
 
-public class GameEvalState {
+public final class GameEvalState {
     private static final int DEFAULT_WIDTH = 20;
     private static final int DEFAULT_HEIGHT = 620;
 

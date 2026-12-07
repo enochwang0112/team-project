@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class LoadUserInteractor implements LoadUserInputBoundary {
+public final class LoadUserInteractor implements LoadUserInputBoundary {
     private final LoadMonthListInputBoundary loadMonthListInteractor;
     private final LoadGamesListInputBoundary loadGamesListInteractor;
     private final LoadUserOutputBoundary presenter;

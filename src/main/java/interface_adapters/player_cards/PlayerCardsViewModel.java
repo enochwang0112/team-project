@@ -2,7 +2,7 @@ package interface_adapters.player_cards;
 
 import java.util.ArrayList;
 
-public class PlayerCardsViewModel {
+public final class PlayerCardsViewModel {
     private final ArrayList<PlayerCardsViewModelListener> listeners =
             new ArrayList<>();
 

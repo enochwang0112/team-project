@@ -1,6 +1,6 @@
 package usecases.evaluate_position;
 
-public class EvaluatePositionOutputData {
+public final class EvaluatePositionOutputData {
     private double evaluation;
     private boolean success;
 
