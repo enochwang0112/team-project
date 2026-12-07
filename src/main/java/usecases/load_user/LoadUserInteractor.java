@@ -23,10 +23,14 @@ public class LoadUserInteractor implements LoadUserInputBoundary {
     private final IUserStorage userStorage;
     private final IGameDataAccess gameDataAccess;
 
-    public LoadUserInteractor(LoadMonthListInputBoundary loadMonthListInteractor,
-                              LoadGamesListInputBoundary loadGamesListInteractor, LoadUserOutputBoundary presenter,
-                              IChessRepo combinedRepo, IGameArchiveStorage storage, IUserStorage userStorage,
-                              IGameDataAccess gameDataAccess) {
+    public LoadUserInteractor(
+            final LoadMonthListInputBoundary loadMonthListInteractor,
+            final LoadGamesListInputBoundary loadGamesListInteractor,
+            final LoadUserOutputBoundary presenter,
+            final IChessRepo combinedRepo,
+            final IGameArchiveStorage storage,
+            final IUserStorage userStorage,
+            final IGameDataAccess gameDataAccess) {
         this.loadMonthListInteractor = loadMonthListInteractor;
         this.loadGamesListInteractor = loadGamesListInteractor;
         this.presenter = presenter;
@@ -37,11 +41,13 @@ public class LoadUserInteractor implements LoadUserInputBoundary {
     }
 
     @Override
-    public void execute(LoadUserInputData inputData) {
+    public void execute(final LoadUserInputData inputData) {
         String username = inputData.getUsername();
         if (username.equalsIgnoreCase(userStorage.getUsername())) {
             loadMonthListInteractor.execute(new LoadMonthListInputData(true));
-            presenter.userLoaded(new LoadUserOutputData("User already loaded", username, false, true));
+            presenter.userLoaded(
+                    new LoadUserOutputData("User already loaded", username,
+                    false, true));
             return;
         }
 
@@ -50,12 +56,14 @@ public class LoadUserInteractor implements LoadUserInputBoundary {
 
         if (games.isEmpty()) {
             loadMonthListInteractor.execute(new LoadMonthListInputData(true));
-            presenter.userLoaded(new LoadUserOutputData(isMemory ? "" : "User not found",username,  false, false));
+            presenter.userLoaded(new LoadUserOutputData(
+                    isMemory ? "" : "User not found", username, false, false));
             return;
         }
 
         HashMap<String, List<ChessGame>> gamesByMonth = new HashMap<>(
-                games.stream().collect(Collectors.groupingBy(ChessGame::getDate))
+                games.stream()
+                        .collect(Collectors.groupingBy(ChessGame::getDate))
         );
         ArrayList<String> monthList = new ArrayList<>(gamesByMonth.keySet());
 
@@ -71,11 +79,10 @@ public class LoadUserInteractor implements LoadUserInputBoundary {
             gameDataAccess.saveLastUsername(username);
         }
 
-        presenter.userLoaded(new LoadUserOutputData(isMemory ?
-                "Loaded from saved games" :
-                "Downloaded from " + chessRepo.getSource() + (saved ?
-                        " and saved" :
-                        ", save failed"),
+        presenter.userLoaded(new LoadUserOutputData(isMemory
+                ? "Loaded from saved games"
+                : "Downloaded from " + chessRepo.getSource()
+                        + (saved ? " and saved" : ", save failed"),
                 username, true, false));
     }
 }

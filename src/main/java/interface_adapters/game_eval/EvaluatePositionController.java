@@ -11,7 +11,8 @@ public class EvaluatePositionController {
      *
      * @param evaluateInteractor the Evaluate Position use case to call
      */
-    public EvaluatePositionController(EvaluatePositionInputBoundary evaluateInteractor) {
+    public EvaluatePositionController(
+            final EvaluatePositionInputBoundary evaluateInteractor) {
         this.evaluateInteractor = evaluateInteractor;
     }
 

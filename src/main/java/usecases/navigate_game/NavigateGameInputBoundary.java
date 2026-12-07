@@ -12,7 +12,8 @@ public interface NavigateGameInputBoundary {
     /**
      * Attempts to select a position in the active game.
      *
-     * @param moveNum zero-based position index, with zero denoting the initial board
+     * @param moveNum zero-based position index, with zero denoting the initial
+     *     board
      */
     void setMove(int moveNum);
 }

@@ -4,23 +4,27 @@ import org.json.JSONObject;
 
 import java.util.logging.Logger;
 
+public final class JSONParser {
+    private static final Logger LOGGER =
+            Logger.getLogger(JSONParser.class.getName());
 
-public class JSONParser {
-    private static final Logger logger = Logger.getLogger(JSONParser.class.getName());
+    private JSONParser() {
+        // Only static methods, so this class is never instantiated
+    }
 
     /**
      * Finds the value of key within JSON.
      *
      * @param key  The key to look for.
-     * @param JSON The JSON string to look through.
+     * @param jsonText The JSON string to look through.
      * @return     The value at key.
      */
-    public static Object findProperty(String key, String JSON){
-        try{
-            JSONObject json = new JSONObject(JSON);
+    public static Object findProperty(final String key, final String jsonText) {
+        try  {
+            JSONObject json = new JSONObject(jsonText);
             return json.get(key);
         } catch (Exception e) {
-            logger.warning(e.getMessage());
+            LOGGER.warning(e.getMessage());
             return "";
         }
     }
@@ -32,13 +36,14 @@ public class JSONParser {
      * @param value Value of the property.
      * @return      A JSON string with the above key-value pair.
      */
-    public static String createSingleJSON(String key, Object value){
+    public static String createSingleJSON(final String key,
+            final Object value) {
         try {
             JSONObject json = new JSONObject();
             json.put(key, value);
             return json.toString();
         } catch (Exception e) {
-            logger.warning(e.getMessage());
+            LOGGER.warning(e.getMessage());
             return "";
         }
     }

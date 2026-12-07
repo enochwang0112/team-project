@@ -10,6 +10,10 @@ import javax.imageio.ImageIO;
 public final class ImageLoader {
     private static final String DEFAULT_AVATAR_PATH = "/defaultavatar.png";
 
+    private ImageLoader() {
+        // Only static methods, so this class is never instantiated
+    }
+
     /**
      * Returns the default avatar shown when a player has no profile picture.
      *
@@ -25,9 +29,10 @@ public final class ImageLoader {
      * download fails, or the file isn't an image.
      *
      * @param imageUrl the web address of the image
-     * @return the downloaded image, or the default avatar if it couldn't be loaded
+     * @return the downloaded image, or the default avatar if it couldn't be
+     *     loaded
      */
-    public static Image loadRemoteImage(String imageUrl) {
+    public static Image loadRemoteImage(final String imageUrl) {
         try {
             URL url = URI.create(imageUrl).toURL();
             BufferedImage image = ImageIO.read(url);
@@ -47,7 +52,7 @@ public final class ImageLoader {
      * @param resourcePath path of the image inside the resources folder
      * @return the image, or null if the file is missing or can't be read
      */
-    public static Image loadLocalImage(String resourcePath) {
+    public static Image loadLocalImage(final String resourcePath) {
         URL imageUrl = ImageLoader.class.getResource(resourcePath);
         if (imageUrl == null) {
             System.err.println("Missing image: " + resourcePath);

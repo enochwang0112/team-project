@@ -3,7 +3,8 @@ package interface_adapters.board;
 import java.util.ArrayList;
 
 public class BoardViewModel {
-    private final ArrayList<BoardViewModelListener> listeners = new ArrayList<>();
+    private final ArrayList<BoardViewModelListener> listeners =
+            new ArrayList<>();
 
     private BoardGameState state = new BoardGameState();
 
@@ -12,7 +13,7 @@ public class BoardViewModel {
      *
      * @param listener listener to notify
      */
-    public void addListener(BoardViewModelListener listener) {
+    public void addListener(final BoardViewModelListener listener) {
         listeners.add(listener);
     }
 
@@ -20,7 +21,7 @@ public class BoardViewModel {
         return this.state;
     }
 
-    public void setState(BoardGameState state) {
+    public void setState(final BoardGameState state) {
         this.state = state;
     }
 

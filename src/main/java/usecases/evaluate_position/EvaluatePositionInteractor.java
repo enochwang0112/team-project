@@ -9,7 +9,8 @@ import usecases.storage_interfaces.IActiveGameStorage;
  * Interactor for the Evaluate Position use case.
  * Asks the chess engine to evaluate the position currently shown on the board.
  */
-public class EvaluatePositionInteractor implements EvaluatePositionInputBoundary {
+public class EvaluatePositionInteractor
+        implements EvaluatePositionInputBoundary {
     private static final int DEPTH = 12;
 
     private final EvaluatePositionOutputBoundary presenter;
@@ -23,9 +24,10 @@ public class EvaluatePositionInteractor implements EvaluatePositionInputBoundary
      * @param computer          the chess engine
      * @param activeGameStorage where the open game and current move are stored
      */
-    public EvaluatePositionInteractor(EvaluatePositionOutputBoundary presenter,
-                                      IComputerEvaluation computer,
-                                      IActiveGameStorage activeGameStorage) {
+    public EvaluatePositionInteractor(
+            final EvaluatePositionOutputBoundary presenter,
+            final IComputerEvaluation computer,
+            final IActiveGameStorage activeGameStorage) {
         this.presenter = presenter;
         this.computer = computer;
         this.activeGameStorage = activeGameStorage;
@@ -39,9 +41,12 @@ public class EvaluatePositionInteractor implements EvaluatePositionInputBoundary
     public void execute() {
         try {
             ChessGame game = activeGameStorage.getActiveGame();
-            String fen = game.getBoardStateList().get(activeGameStorage.getCurrentMove());
+            String fen =
+                    game.getBoardStateList()
+                    .get(activeGameStorage.getCurrentMove());
             ComputerEval eval = computer.getEvaluation(fen, DEPTH);
-            presenter.setEvaluation(new EvaluatePositionOutputData(eval.getEvaluation(), true));
+            presenter.setEvaluation(
+                    new EvaluatePositionOutputData(eval.getEvaluation(), true));
         } catch (Exception e) {
             presenter.setEvaluation(new EvaluatePositionOutputData(0, false));
         }

@@ -8,12 +8,13 @@ import org.junit.jupiter.api.Test;
 import usecases.load_game.LoadGameInputBoundary;
 
 class LoadGameControllerTest {
+    private static final int GAME_NUMBER = 3;
 
     static class FakeLoadGame implements LoadGameInputBoundary {
         private final List<Integer> received = new ArrayList<>();
 
         @Override
-        public void execute(int gameNum) {
+        public void execute(final int gameNum) {
             received.add(gameNum);
         }
     }
@@ -23,9 +24,9 @@ class LoadGameControllerTest {
         FakeLoadGame useCase = new FakeLoadGame();
         LoadGameController controller = new LoadGameController(useCase);
 
-        controller.accept(3);
+        controller.accept(GAME_NUMBER);
 
-        assertEquals(List.of(3), useCase.received);
+        assertEquals(List.of(GAME_NUMBER), useCase.received);
     }
 
     @Test

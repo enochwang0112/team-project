@@ -1,14 +1,17 @@
 package interface_adapters.game_eval;
 
 public class GameEvalState {
+    private static final int DEFAULT_WIDTH = 20;
+    private static final int DEFAULT_HEIGHT = 620;
+
     private double eval;
-    private int width = 20;
-    private int height = 620;
+    private int width = DEFAULT_WIDTH;
+    private int height = DEFAULT_HEIGHT;
     // height = squareSize*8+2*playerCard+2*(2*vgap)
     // width = height/30
     // vgap = 5 unless otherwise set in playercard
 
-    public GameEvalState(double eval) {
+    public GameEvalState(final double eval) {
         this.eval = eval;
     }
 
@@ -16,7 +19,7 @@ public class GameEvalState {
         return eval;
     }
 
-    public void setEval(double eval) {
+    public void setEval(final double eval) {
         this.eval = eval;
     }
 
@@ -24,7 +27,7 @@ public class GameEvalState {
         return width;
     }
 
-    public void setWidth(int width) {
+    public void setWidth(final int width) {
         this.width = width;
     }
 
@@ -32,7 +35,7 @@ public class GameEvalState {
         return height;
     }
 
-    public void setHeight(int height) {
+    public void setHeight(final int height) {
         this.height = height;
     }
 }

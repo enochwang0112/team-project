@@ -2,8 +2,6 @@ package interface_adapters.load.load_user;
 
 import interface_adapters.DefaultViewstate;
 
-import java.awt.*;
-
 public class LoadUserState extends DefaultViewstate {
     private boolean failFlag;
     private boolean sameUser;
@@ -16,7 +14,7 @@ public class LoadUserState extends DefaultViewstate {
         return failFlag;
     }
 
-    public void setFailFlag(boolean failFlag) {
+    public void setFailFlag(final boolean failFlag) {
         this.failFlag = failFlag;
     }
 
@@ -24,7 +22,7 @@ public class LoadUserState extends DefaultViewstate {
         return sameUser;
     }
 
-    public void setSameUser(boolean sameUser) {
+    public void setSameUser(final boolean sameUser) {
         this.sameUser = sameUser;
     }
 
@@ -32,7 +30,7 @@ public class LoadUserState extends DefaultViewstate {
         return username;
     }
 
-    public void setUsername(String username) {
+    public void setUsername(final String username) {
         this.username = username;
     }
 
@@ -40,7 +38,7 @@ public class LoadUserState extends DefaultViewstate {
         return message;
     }
 
-    public void setMessage(String message) {
+    public void setMessage(final String message) {
         this.message = message;
     }
 

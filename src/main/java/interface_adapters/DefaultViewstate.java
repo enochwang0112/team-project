@@ -1,17 +1,24 @@
 package interface_adapters;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
 
 public abstract class DefaultViewstate {
-    private Font font = new Font("SansSerif", Font.BOLD, 13);
-    private Color background = new Color(45, 52, 54);
-    private Color inputBackground = new Color(65, 75, 78);
+    private static final Font DEFAULT_FONT =
+            new Font("SansSerif", Font.BOLD, 13);
+    private static final Color DEFAULT_BACKGROUND = new Color(45, 52, 54);
+    private static final Color DEFAULT_INPUT_BACKGROUND =
+            new Color(65, 75, 78);
+
+    private Font font = DEFAULT_FONT;
+    private Color background = DEFAULT_BACKGROUND;
+    private Color inputBackground = DEFAULT_INPUT_BACKGROUND;
     private Color foreground = Color.WHITE;
     private Color successColor = Color.GREEN;
     private Color errorColor = Color.RED;
     private Color warningColor = Color.YELLOW;
 
-    public void setFont(Font font) {
+    public void setFont(final Font font) {
         this.font = font;
     }
 
@@ -23,7 +30,7 @@ public abstract class DefaultViewstate {
         return background;
     }
 
-    public void setBackground(Color background) {
+    public void setBackground(final Color background) {
         this.background = background;
     }
 
@@ -31,7 +38,7 @@ public abstract class DefaultViewstate {
         return foreground;
     }
 
-    public void setForeground(Color foreground) {
+    public void setForeground(final Color foreground) {
         this.foreground = foreground;
     }
 
@@ -39,7 +46,7 @@ public abstract class DefaultViewstate {
         return warningColor;
     }
 
-    public void setWarningColor(Color warningColor) {
+    public void setWarningColor(final Color warningColor) {
         this.warningColor = warningColor;
     }
 
@@ -47,7 +54,7 @@ public abstract class DefaultViewstate {
         return successColor;
     }
 
-    public void setSuccessColor(Color successColor) {
+    public void setSuccessColor(final Color successColor) {
         this.successColor = successColor;
     }
 
@@ -55,7 +62,7 @@ public abstract class DefaultViewstate {
         return errorColor;
     }
 
-    public void setErrorColor(Color errorColor) {
+    public void setErrorColor(final Color errorColor) {
         this.errorColor = errorColor;
     }
 
@@ -63,7 +70,7 @@ public abstract class DefaultViewstate {
         return inputBackground;
     }
 
-    public void setInputBackground(Color inputBackground) {
+    public void setInputBackground(final Color inputBackground) {
         this.inputBackground = inputBackground;
     }
 }

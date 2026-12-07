@@ -6,12 +6,12 @@ public class LoadMonthListInputData {
     private final ArrayList<String> monthList;
     private final boolean forceFail;
 
-    public  LoadMonthListInputData(ArrayList<String> monthList){
+    public  LoadMonthListInputData(final ArrayList<String> monthList) {
         this.monthList = monthList;
         this.forceFail = false;
     }
 
-    public LoadMonthListInputData(boolean forceFail) {
+    public LoadMonthListInputData(final boolean forceFail) {
         this.monthList = new ArrayList<>();
         this.forceFail = forceFail;
     }

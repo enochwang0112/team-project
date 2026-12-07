@@ -1,7 +1,7 @@
 package entities;
 
 /**
- * represents the result of the computer evaluation of a chess position
+ * represents the result of the computer evaluation of a chess position.
  */
 public class ComputerEval {
     private double evaluation;
@@ -9,19 +9,21 @@ public class ComputerEval {
     private String description;
 
     /**
-     * constructs an evaluation with given evaluation, next move of the chess and descriptive text
+     * constructs an evaluation with given evaluation, next move of the chess
+     * and descriptive text.
      * @param evaluation numerical evaluation from computer
      * @param nextMove suggested next move
      * @param description description of the evaluation
      */
-    public ComputerEval(double evaluation, String nextMove, String description){
+    public ComputerEval(final double evaluation, final String nextMove,
+            final String description) {
         this.description = description;
         this.evaluation = evaluation;
         this.nextMove = nextMove;
     }
 
     /**
-     * returns the numerical evaluation of chess position
+     * returns the numerical evaluation of chess position.
      * @return the numerical evaluation of chess position
      */
     public double getEvaluation() {
@@ -29,15 +31,15 @@ public class ComputerEval {
     }
 
     /**
-     * sets the numerical evaluation of chess position
+     * sets the numerical evaluation of chess position.
      * @param evaluation the numerical evaluation from computer to set
      */
-    public void setEvaluation(double evaluation) {
+    public void setEvaluation(final double evaluation) {
         this.evaluation = evaluation;
     }
 
     /**
-     * returns the suggested next move
+     * returns the suggested next move.
      * @return the recommended next move
      */
     public String getNextMove() {
@@ -45,15 +47,15 @@ public class ComputerEval {
     }
 
     /**
-     * sets the suggested next move
+     * sets the suggested next move.
      * @param nextMove the recommended next move to set
      */
-    public void setNextMove(String nextMove) {
+    public void setNextMove(final String nextMove) {
         this.nextMove = nextMove;
     }
 
     /**
-     * returns the description of the evaluation
+     * returns the description of the evaluation.
      * @return the description of the evaluation
      */
     public String getDescription() {
@@ -61,10 +63,10 @@ public class ComputerEval {
     }
 
     /**
-     * sets the description of the evaluation
+     * sets the description of the evaluation.
      * @param description description of the evaluation to set
      */
-    public void setDescription(String description) {
+    public void setDescription(final String description) {
         this.description = description;
     }
 }

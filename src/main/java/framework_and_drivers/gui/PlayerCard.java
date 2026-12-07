@@ -1,11 +1,16 @@
 package framework_and_drivers.gui;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class PlayerCard extends JPanel {
+    private static final Color TEXT_BOX_BACKGROUND = new Color(100, 100, 100);
+
     private final JLabel photoCard;
     private final JLabel usernameDisplay;
     private final JLabel ratingDisplay;
@@ -22,7 +27,7 @@ public class PlayerCard extends JPanel {
         setLayout(new FlowLayout(FlowLayout.LEFT));
 
         textBox.setLayout(new BorderLayout());
-        textBox.setBackground(new Color(100, 100, 100));
+        textBox.setBackground(TEXT_BOX_BACKGROUND);
 
         textBox.add(usernameDisplay, BorderLayout.NORTH);
         textBox.add(ratingDisplay, BorderLayout.SOUTH);
@@ -35,7 +40,7 @@ public class PlayerCard extends JPanel {
      * Sets the player's username.
      * @param name the username to show
      */
-    public void setUsername(String name) {
+    public void setUsername(final String name) {
         usernameDisplay.setText(name);
     }
 
@@ -43,7 +48,7 @@ public class PlayerCard extends JPanel {
      * Sets the player's rating.
      * @param rating the rating to show
      */
-    public void setRating(int rating) {
+    public void setRating(final int rating) {
         ratingDisplay.setText("Rating: " + rating);
     }
 
@@ -51,7 +56,7 @@ public class PlayerCard extends JPanel {
      * Sets the player's profile picture.
      * @param photo the picture to show
      */
-    public void setPhoto(ImageIcon photo) {
+    public void setPhoto(final ImageIcon photo) {
         photoCard.setIcon(photo);
     }
 
@@ -59,7 +64,7 @@ public class PlayerCard extends JPanel {
      * Sets the background color of the whole card.
      * @param color the background color
      */
-    public void setBackgroundColor(Color color) {
+    public void setBackgroundColor(final Color color) {
         super.setBackground(color);
         textBox.setBackground(color);
     }
@@ -68,7 +73,7 @@ public class PlayerCard extends JPanel {
      * Sets the font of the text within the card.
      * @param font the desired <code>Font</code> for this component
      */
-    public void setTextFont(Font font) {
+    public void setTextFont(final Font font) {
         usernameDisplay.setFont(font);
         ratingDisplay.setFont(font);
     }
@@ -77,7 +82,7 @@ public class PlayerCard extends JPanel {
      * Sets the text color within the card.
      * @param color The desired <code>Color</code> for this component
      */
-    public void setTextColor(Color color){
+    public void setTextColor(final Color color) {
         usernameDisplay.setForeground(color);
         ratingDisplay.setForeground(color);
     }

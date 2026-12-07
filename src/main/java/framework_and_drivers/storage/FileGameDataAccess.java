@@ -28,6 +28,13 @@ public class FileGameDataAccess implements IGameDataAccess, IChessRepo {
     private static final String FIELD_SEPARATOR = "\t";
     private static final String FEN_SEPARATOR = "|";
     private static final int FIELD_COUNT = 6;
+    // Position of each field on a line
+    private static final int DATE = 0;
+    private static final int WHITE_PLAYER = 1;
+    private static final int BLACK_PLAYER = 2;
+    private static final int WHITE_RATING = 3;
+    private static final int BLACK_RATING = 4;
+    private static final int POSITIONS = 5;
     private static final String LAST_USER_FILE = "last_user.txt";
 
     private final Path directory;
@@ -38,11 +45,11 @@ public class FileGameDataAccess implements IGameDataAccess, IChessRepo {
      *
      * @param directory the folder to store the files in
      */
-    public FileGameDataAccess(String directory) {
+    public FileGameDataAccess(final String directory) {
         this.directory = Paths.get(directory);
     }
 
-    private static String toLine(ChessGame game) {
+    private static String toLine(final ChessGame game) {
         return String.join(FIELD_SEPARATOR,
                 game.getDate(),
                 game.getWhiteUser(),
@@ -52,7 +59,7 @@ public class FileGameDataAccess implements IGameDataAccess, IChessRepo {
                 String.join(FEN_SEPARATOR, game.getBoardStateList()));
     }
 
-    private static ChessGame parseLine(String line) {
+    private static ChessGame parseLine(final String line) {
         String[] fields = line.split(FIELD_SEPARATOR);
         if (fields.length != FIELD_COUNT) {
             // Skip lines that are empty or were edited by hand
@@ -60,22 +67,29 @@ public class FileGameDataAccess implements IGameDataAccess, IChessRepo {
         }
         try {
             ArrayList<String> positions =
-                    new ArrayList<>(Arrays.asList(fields[5].split("\\" + FEN_SEPARATOR)));
-            return new ChessGame(positions, fields[0], fields[1], fields[2],
-                    Integer.parseInt(fields[3]), Integer.parseInt(fields[4]));
+                    new ArrayList<>(
+                            Arrays.asList(
+                            fields[POSITIONS].split("\\" + FEN_SEPARATOR)));
+            return new ChessGame(positions, fields[DATE], fields[WHITE_PLAYER],
+                    fields[BLACK_PLAYER],
+                            Integer.parseInt(fields[WHITE_RATING]),
+                    Integer.parseInt(fields[BLACK_RATING]));
         } catch (NumberFormatException e) {
             return null;
         }
     }
 
-    private Path fileFor(String username) {
-        // Chess.com usernames are case-insensitive, so "Hikaru" and "hikaru" share a file
-        String name = username.trim().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_-]", "_");
+    private Path fileFor(final String username) {
+        // Chess.com usernames are case-insensitive, so "Hikaru" and "hikaru"
+        // share a file
+        String name =
+                username.trim().toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9_-]", "_");
         return directory.resolve(name + ".tsv");
     }
 
     @Override
-    public boolean hasGames(String username) {
+    public boolean hasGames(final String username) {
         return Files.isRegularFile(fileFor(username));
     }
 
@@ -85,10 +99,11 @@ public class FileGameDataAccess implements IGameDataAccess, IChessRepo {
     }
 
     @Override
-    public ArrayList<ChessGame> getGames(String username) {
+    public ArrayList<ChessGame> getGames(final String username) {
         ArrayList<ChessGame> games = new ArrayList<>();
         try {
-            for (String line : Files.readAllLines(fileFor(username), StandardCharsets.UTF_8)) {
+            for (String line : Files
+                    .readAllLines(fileFor(username), StandardCharsets.UTF_8)) {
                 ChessGame game = parseLine(line);
                 if (game != null) {
                     games.add(game);
@@ -101,7 +116,8 @@ public class FileGameDataAccess implements IGameDataAccess, IChessRepo {
     }
 
     @Override
-    public boolean saveGames(String username, List<ChessGame> games) {
+    public boolean saveGames(final String username,
+            final List<ChessGame> games) {
         List<String> lines = new ArrayList<>();
         for (ChessGame game : games) {
             lines.add(toLine(game));
@@ -130,10 +146,11 @@ public class FileGameDataAccess implements IGameDataAccess, IChessRepo {
     }
 
     @Override
-    public void saveLastUsername(String username) {
+    public void saveLastUsername(final String username) {
         try {
             Files.createDirectories(directory);
-            Files.writeString(directory.resolve(LAST_USER_FILE), username.trim(),
+            Files.writeString(directory.resolve(LAST_USER_FILE),
+                    username.trim(),
                     StandardCharsets.UTF_8);
         } catch (IOException e) {
             System.out.println("Could not save last user: " + e.getMessage());

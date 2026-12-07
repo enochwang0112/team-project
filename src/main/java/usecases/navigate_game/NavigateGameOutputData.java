@@ -9,12 +9,15 @@ public class NavigateGameOutputData {
     /**
      * Creates the result of a navigation request.
      *
-     * @param fenBoardState selected position in FEN, or an empty string on failure
+     * @param fenBoardState selected position in FEN, or an empty string on
+     *     failure
      * @param userIsWhite whether the selected user plays White
      * @param userIsBlack whether the selected user plays Black
      * @param success whether the request selected a valid position
      */
-    NavigateGameOutputData(String fenBoardState, boolean userIsWhite, boolean userIsBlack, boolean success) {
+    NavigateGameOutputData(final String fenBoardState,
+            final boolean userIsWhite, final boolean userIsBlack,
+            final boolean success) {
         this.fenBoardState = fenBoardState;
         this.success = success;
         this.isUserBlack = userIsBlack;

@@ -6,11 +6,11 @@ import usecases.load_user.LoadUserInputData;
 public class LoadUserController {
     private final LoadUserInputBoundary loadUserInteractor;
 
-    public LoadUserController(LoadUserInputBoundary loadUserInteractor) {
+    public LoadUserController(final LoadUserInputBoundary loadUserInteractor) {
         this.loadUserInteractor = loadUserInteractor;
     }
 
-    public void accept(String username) {
+    public void accept(final String username) {
         loadUserInteractor.execute(new LoadUserInputData(username));
     }
 }

@@ -8,12 +8,12 @@ import java.util.ArrayList;
 public class MonthListPresenter implements LoadMonthListOutputBoundary {
     private final MonthListViewModel viewModel;
 
-    public MonthListPresenter(MonthListViewModel viewModel) {
+    public MonthListPresenter(final MonthListViewModel viewModel) {
         this.viewModel = viewModel;
     }
 
     @Override
-    public void setMonthList(LoadMonthListOutputData outputData) {
+    public void setMonthList(final LoadMonthListOutputData outputData) {
         if (outputData.isSuccess()) {
             ArrayList<String> monthList = outputData.getMonthList();
             monthList.sort(null);

@@ -1,14 +1,14 @@
 package interface_adapters.player_cards;
 
-import java.awt.*;
 import java.util.ArrayList;
 
 public class PlayerCardsViewModel {
-    private final ArrayList<PlayerCardsViewModelListener> listeners = new ArrayList<>();
+    private final ArrayList<PlayerCardsViewModelListener> listeners =
+            new ArrayList<>();
 
     private final PlayerCardsState state = new PlayerCardsState();
 
-    public void addListener(PlayerCardsViewModelListener listener) {
+    public void addListener(final PlayerCardsViewModelListener listener) {
         listeners.add(listener);
     }
 
@@ -24,7 +24,7 @@ public class PlayerCardsViewModel {
      * Replaces the current values with those of the given state.
      * @param state the state to copy the new values from
      */
-    public void setState(PlayerCardsState state) {
+    public void setState(final PlayerCardsState state) {
         this.state.setState(state);
     }
 

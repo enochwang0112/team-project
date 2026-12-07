@@ -6,7 +6,8 @@ public class LoadUserOutputData {
     private final boolean success;
     private final boolean sameUser;
 
-    public LoadUserOutputData(String message, String username, boolean success, boolean sameUser) {
+    public LoadUserOutputData(final String message, final String username,
+            final boolean success, final boolean sameUser) {
         this.message = message;
         this.username = username;
         this.success = success;

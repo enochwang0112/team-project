@@ -6,12 +6,12 @@ import usecases.load_player_cards.LoadPlayerCardsOutputData;
 public class PlayerCardsPresenter implements LoadPlayerCardsOutputBoundary {
     private PlayerCardsViewModel viewModel;
 
-    public PlayerCardsPresenter(PlayerCardsViewModel viewModel) {
+    public PlayerCardsPresenter(final PlayerCardsViewModel viewModel) {
         this.viewModel = viewModel;
     }
 
     @Override
-    public void loadPlayerCards(LoadPlayerCardsOutputData outputData) {
+    public void loadPlayerCards(final LoadPlayerCardsOutputData outputData) {
         if (outputData.isSuccess()) {
             PlayerCardsState newState = new PlayerCardsState(
                     outputData.getUserPfp(),
@@ -19,10 +19,11 @@ public class PlayerCardsPresenter implements LoadPlayerCardsOutputBoundary {
                     outputData.getUserName(),
                     outputData.getOpponentName(),
                     outputData.getUserElo(),
-                    outputData.getOpponentElo(),
-                    viewModel.getState().getSize(),
-                    viewModel.getState().getBackground()
+                    outputData.getOpponentElo()
             );
+            // Keep the current display settings
+            newState.setSize(viewModel.getState().getSize());
+            newState.setBackground(viewModel.getState().getBackground());
 
             viewModel.setState(newState);
             viewModel.notifyStateChanged();

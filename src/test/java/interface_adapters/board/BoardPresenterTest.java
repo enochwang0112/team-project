@@ -1,7 +1,6 @@
 package interface_adapters.board;
 
 import entities.ChessGame;
-// TODO: Requires SessionMemory for the in-memory test fixture.
 import framework_and_drivers.storage.SessionMemory;
 import interface_adapters.board.navigate_game.NavigateController;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,6 +14,9 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class BoardPresenterTest {
+    private static final int WHITE_RATING = 1200;
+    private static final int BLACK_RATING = 1250;
+
     private static final String INITIAL_POSITION =
             "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
@@ -29,10 +31,12 @@ class BoardPresenterTest {
         storage = new SessionMemory();
         storage.setActiveGame(new ChessGame(
                 new ArrayList<>(List.of(INITIAL_POSITION)), "2026/11",
-                "Alice", "Bob", 1200, 1250));
+                "Alice", "Bob", WHITE_RATING, BLACK_RATING));
 
         viewModel = new BoardViewModel();
-        viewModel.addListener(() -> publishedBoards.add(viewModel.getState().getBoardState()));
+        viewModel.addListener(
+                () -> publishedBoards
+                .add(viewModel.getState().getBoardState()));
 
         BoardPresenter presenter = new BoardPresenter(viewModel, fen -> {
             convertedPositions.add(fen);
@@ -84,15 +88,17 @@ class BoardPresenterTest {
         assertPublishedBoard(initialBoard());
     }
 
-    private void assertPublishedBoard(char[][] expected) {
+    private void assertPublishedBoard(final char[][] expected) {
         assertEquals(1, publishedBoards.size());
         char[][] published = publishedBoards.get(0);
         char[][] current = viewModel.getState().getBoardState();
         assertEquals(expected.length, published.length);
         assertEquals(expected.length, current.length);
         for (int row = 0; row < expected.length; row++) {
-            assertArrayEquals(expected[row], published[row], "Published row " + row);
-            assertArrayEquals(expected[row], current[row], "Current row " + row);
+            assertArrayEquals(expected[row], published[row], "Published row "
+                    + row);
+            assertArrayEquals(expected[row], current[row], "Current row "
+                    + row);
         }
     }
 

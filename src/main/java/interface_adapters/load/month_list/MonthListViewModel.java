@@ -3,11 +3,12 @@ package interface_adapters.load.month_list;
 import java.util.ArrayList;
 
 public class MonthListViewModel {
-    private final ArrayList<MonthListViewModelListener> listeners = new ArrayList<>();
+    private final ArrayList<MonthListViewModelListener> listeners =
+            new ArrayList<>();
 
     private MonthListState state = new MonthListState();
 
-    public void addListener(MonthListViewModelListener listener) {
+    public void addListener(final MonthListViewModelListener listener) {
         listeners.add(listener);
     }
 
@@ -15,7 +16,7 @@ public class MonthListViewModel {
         return this.state;
     }
 
-    public void setState(MonthListState state) {
+    public void setState(final MonthListState state) {
         this.state = state;
     }
 

@@ -12,7 +12,8 @@ public class CombinedUserDataAccess implements IChessRepo {
     private final IGameDataAccess gameDataAccess;
     private String lastSource;
 
-    public CombinedUserDataAccess(IChessRepo localRepo, IChessRepo remoteRepo, IGameDataAccess gameDataAccess) {
+    public CombinedUserDataAccess(final IChessRepo localRepo,
+            final IChessRepo remoteRepo, final IGameDataAccess gameDataAccess) {
         this.localRepo = localRepo;
         this.remoteRepo = remoteRepo;
         this.gameDataAccess = gameDataAccess;
@@ -20,15 +21,13 @@ public class CombinedUserDataAccess implements IChessRepo {
     }
 
     @Override
-    public ArrayList<ChessGame> getGames(String username) {
-        if (username.equalsIgnoreCase("")){
+    public ArrayList<ChessGame> getGames(final String username) {
+        if (username.equalsIgnoreCase("")) {
             return new ArrayList<>();
-        }
-        else if (gameDataAccess.hasGames(username)){
+        } else if (gameDataAccess.hasGames(username)) {
             lastSource = localRepo.getSource();
             return localRepo.getGames(username);
-        }
-        else {
+        } else {
             lastSource = remoteRepo.getSource();
             return remoteRepo.getGames(username);
         }

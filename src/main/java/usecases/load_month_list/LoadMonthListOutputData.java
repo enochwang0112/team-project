@@ -6,7 +6,8 @@ public class LoadMonthListOutputData {
     private final ArrayList<String> monthList;
     private final boolean success;
 
-    public LoadMonthListOutputData(ArrayList<String> monthList, boolean success) {
+    public LoadMonthListOutputData(final ArrayList<String> monthList,
+            final boolean success) {
         this.monthList = monthList;
         this.success = success;
     }
