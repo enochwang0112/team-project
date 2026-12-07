@@ -5,9 +5,12 @@ import usecases.load_games_list.LoadGamesListInputBoundary;
 public class MonthListController {
     private final LoadGamesListInputBoundary loadGamesListInteractor;
 
-    public MonthListController(LoadGamesListInputBoundary loadGamesListInteractor) {
+    public MonthListController(
+            final LoadGamesListInputBoundary loadGamesListInteractor) {
         this.loadGamesListInteractor = loadGamesListInteractor;
     }
 
-    public void accept(String month){loadGamesListInteractor.execute(month);}
+    public void accept(final String month) {
+        loadGamesListInteractor.execute(month);
+    }
 }

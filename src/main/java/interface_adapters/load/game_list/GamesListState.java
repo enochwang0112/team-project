@@ -2,10 +2,10 @@ package interface_adapters.load.game_list;
 
 import interface_adapters.DefaultViewstate;
 
-import java.awt.*;
+import java.awt.Dimension;
 
 /**
- * Represents the presentation state for the games list view
+ * Represents the presentation state for the games list view.
  */
 public class GamesListState extends DefaultViewstate {
     private String[] games;
@@ -14,7 +14,7 @@ public class GamesListState extends DefaultViewstate {
     private final Dimension size = new Dimension(210, 32);
 
     /**
-     * Returns the array of display labels for the games in the list
+     * Returns the array of display labels for the games in the list.
      * @return the game labels
      */
     public String[] getGames() {
@@ -22,10 +22,10 @@ public class GamesListState extends DefaultViewstate {
     }
 
     /**
-     * Sets the array of display labels for the games in the list
+     * Sets the array of display labels for the games in the list.
      * @param games the game labels to set
      */
-    public void setGames(String[] games) {
+    public void setGames(final String[] games) {
         this.games = games;
     }
 

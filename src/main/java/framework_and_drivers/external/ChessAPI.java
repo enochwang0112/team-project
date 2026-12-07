@@ -1,37 +1,37 @@
 package framework_and_drivers.external;
 
 import entities.ChessGame;
-import org.json.JSONObject;
 import usecases.ISANToFENConverter;
 import usecases.api_interfaces.IChessRepo;
 import usecases.api_interfaces.IUserProfileRepo;
 import utils.JSONParser;
 import utils.RegexHelper;
 
-import java.awt.*;
-import java.lang.reflect.Array;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class ChessAPI implements IChessRepo, IUserProfileRepo {
+    private static final int REQUEST_TIMEOUT_SECONDS = 10;
+    /** Finds the move list that follows the game's Link header in the PGN. */
+    private static final String PGN_MOVES_REGEX =
+            "(?<=\\[Link \\\\\\\".{1,300}\\\"\\]\\\\n\\\\n)"
+            + ".*?(?=\\\\n)";
+
     private final ISANToFENConverter sanToFENConverter;
     private final HttpClient client;
 
-    public ChessAPI(ISANToFENConverter sanToFENConverter, HttpClient client) {
+    public ChessAPI(final ISANToFENConverter sanToFENConverter,
+            final HttpClient client) {
         this.sanToFENConverter = sanToFENConverter;
         this.client = client;
     }
 
     @Override
-    public ArrayList<ChessGame> getGames(String username) {
+    public ArrayList<ChessGame> getGames(final String username) {
         String[] monthList = getGameArchive(username);
         ArrayList<ChessGame> fullGameList = new ArrayList<>();
         for (String month : monthList) {
@@ -45,26 +45,30 @@ public class ChessAPI implements IChessRepo, IUserProfileRepo {
         return "Chess.com API";
     }
 
-    private String[] getGameArchive(String username) {
-        String APIUrl = "https://api.chess.com/pub/player/" + username.toLowerCase() + "/games/archives";
-        return parseDateBody(callChessAPI(APIUrl));
+    private String[] getGameArchive(final String username) {
+        String apiUrl =
+                "https://api.chess.com/pub/player/" + username.toLowerCase()
+                + "/games/archives";
+        return parseDateBody(callChessAPI(apiUrl));
     }
 
-    private ArrayList<ChessGame> getMonthlyGameList(String username, String date) {
-        String APIUrl = "https://api.chess.com/pub/player/" + username.toLowerCase() + "/games/" + date;
-        ArrayList<ChessGame> games = parseGameBody(callChessAPI(APIUrl));
-        for (ChessGame game : games){
+    private ArrayList<ChessGame> getMonthlyGameList(final String username,
+            final String date) {
+        String apiUrl =
+                "https://api.chess.com/pub/player/" + username.toLowerCase()
+                + "/games/" + date;
+        ArrayList<ChessGame> games = parseGameBody(callChessAPI(apiUrl));
+        for (ChessGame game : games) {
             game.setDate(date);
         }
         return games;
     }
 
-
-    private String callChessAPI(String url) {
+    private String callChessAPI(final String url) {
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(url))
-                    .timeout(Duration.ofSeconds(10))
+                    .timeout(Duration.ofSeconds(REQUEST_TIMEOUT_SECONDS))
                     .build();
             return client
                     .send(request, HttpResponse.BodyHandlers.ofString())
@@ -77,14 +81,18 @@ public class ChessAPI implements IChessRepo, IUserProfileRepo {
     }
 
     @Override
-    public String getProfilePicture(String username){
-        String url = "https://api.chess.com/pub/player/" + username.toLowerCase().trim();
+    public String getProfilePicture(final String username) {
+        String url =
+                "https://api.chess.com/pub/player/"
+                + username.toLowerCase().trim();
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(url))
-                    .timeout(Duration.ofSeconds(10))
+                    .timeout(Duration.ofSeconds(REQUEST_TIMEOUT_SECONDS))
                     .build();
-            String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
+            String body =
+                    client.send(request, HttpResponse.BodyHandlers.ofString())
+                    .body();
             String avatar = (String) JSONParser.findProperty("avatar", body);
             return avatar;
         } catch (Exception e) {
@@ -93,25 +101,27 @@ public class ChessAPI implements IChessRepo, IUserProfileRepo {
         }
     }
 
-    private String[] parseDateBody(String bodyText) {
+    private String[] parseDateBody(final String bodyText) {
         return RegexHelper
                 .parseRegex("(\\d{4}/\\d{2})", bodyText)
                 .toArray(new String[0]);
     }
 
-    private ArrayList<ChessGame> parseGameBody(String bodyText) {
+    private ArrayList<ChessGame> parseGameBody(final String bodyText) {
         ArrayList<ChessGame> games = new ArrayList<ChessGame>();
         ArrayList<String> gamesRaw = RegexHelper
                 .parseRegex("\\{\\\"url.*?\\},.*?}.*?}", bodyText);
         for (String rawGame : gamesRaw) {
             try {
                 if (!rawGame.contains("\"pgn\"")) {
-                    // Weird scary chess format that the api doesn't handle properly
-                    // Example: https://api.chess.com/pub/player/hikaru/games/2016/09 game 26
+                    // Weird scary chess format that the api doesn't handle
+                    // properly Example:
+                    // https://api.chess.com/pub/player/hikaru/games/2016/09
+                    // game 26
                     continue;
                 }
                 String rawGameBody = RegexHelper
-                        .parseRegex("(?<=\\[Link \\\\\\\".{1,300}\\\"\\]\\\\n\\\\n).*?(?=\\\\n)", rawGame)
+                        .parseRegex(PGN_MOVES_REGEX, rawGame)
                         .get(0)
                         .replace("\\n", "");
                 String san = rawGameBody
@@ -127,15 +137,19 @@ public class ChessAPI implements IChessRepo, IUserProfileRepo {
                     continue;
                 }
                 if (san.indexOf('@') != -1) {
-                    // Crazyhouse variant of chess, not yet supported in chesslib
+                    // Crazyhouse variant of chess, not yet supported in
+                    // chesslib
                     continue;
                 }
                 String whitePlayer = getPGNItem("White", rawGame);
                 String blackPlayer = getPGNItem("Black", rawGame);
-                int whiteElo = Integer.parseInt(getPGNItem("WhiteElo", rawGame));
-                int blackElo = Integer.parseInt(getPGNItem("BlackElo", rawGame));
+                int whiteElo =
+                        Integer.parseInt(getPGNItem("WhiteElo", rawGame));
+                int blackElo =
+                        Integer.parseInt(getPGNItem("BlackElo", rawGame));
                 String initialState = RegexHelper
-                        .parseRegex("(?<=initial_setup\\\":\\\").*?\\\"", rawGame)
+                        .parseRegex("(?<=initial_setup\\\":\\\").*?\\\"",
+                                rawGame)
                         .get(0)
                         .replace("\"", "");
                 String date = "1970/01";
@@ -146,22 +160,28 @@ public class ChessAPI implements IChessRepo, IUserProfileRepo {
                             RegexHelper.parseRegex("\\d+", san)
                                     .get(0));
                     san = RegexHelper.replace("\\d+(?=\\.)", san,
-                            match -> String.valueOf(Integer.parseInt(match) - startNum + 1));
+                            match -> String
+                                    .valueOf(Integer.parseInt(match) - startNum
+                                    + 1));
                 }
-                ArrayList<String> fenList = sanToFENConverter.sanToFen(initialState, san);
-                ChessGame game = new ChessGame(fenList, date, whitePlayer, blackPlayer, whiteElo, blackElo);
+                ArrayList<String> fenList =
+                        sanToFENConverter.sanToFen(initialState, san);
+                ChessGame game =
+                        new ChessGame(fenList, date, whitePlayer, blackPlayer,
+                        whiteElo, blackElo);
                 games.add(game);
             } catch (Exception e) {
                 // In case there's a chess.com gamemode not handled above.
-                // Also catches the edge cases that chesslib pull #143 solves, which means
-                // some chess960 games will be omitted even though chess960 should be supported.
+                // Also catches the edge cases that chesslib pull #143 solves,
+                // which means some chess960 games will be omitted even though
+                // chess960 should be supported.
                 System.out.println(e.getMessage());
             }
         }
         return games;
     }
 
-    private String getPGNItem(String item, String pgn){
+    private String getPGNItem(final String item, final String pgn) {
         return RegexHelper
                 .parseRegex("(?<=" + item + " \\\\\\\").*?\\\\", pgn)
                 .get(0)

@@ -3,11 +3,12 @@ package interface_adapters.load.load_user;
 import java.util.ArrayList;
 
 public class LoadUserViewModel {
-    private final ArrayList<LoadUserViewModelListener> listeners = new ArrayList<>();
+    private final ArrayList<LoadUserViewModelListener> listeners =
+            new ArrayList<>();
 
     private LoadUserState state = new LoadUserState();
 
-    public void addListener(LoadUserViewModelListener listener) {
+    public void addListener(final LoadUserViewModelListener listener) {
         listeners.add(listener);
     }
 
@@ -15,7 +16,7 @@ public class LoadUserViewModel {
         return this.state;
     }
 
-    public void setState(LoadUserState state) {
+    public void setState(final LoadUserState state) {
         this.state = state;
     }
 

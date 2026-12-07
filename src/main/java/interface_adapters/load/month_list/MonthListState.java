@@ -2,7 +2,7 @@ package interface_adapters.load.month_list;
 
 import interface_adapters.DefaultViewstate;
 
-import java.awt.*;
+import java.awt.Dimension;
 
 public class MonthListState extends DefaultViewstate {
     private String[] months;
@@ -13,7 +13,7 @@ public class MonthListState extends DefaultViewstate {
         return months;
     }
 
-    public void setMonths(String[] months) {
+    public void setMonths(final String[] months) {
         this.months = months;
     }
 

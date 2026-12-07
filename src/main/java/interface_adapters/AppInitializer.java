@@ -12,7 +12,9 @@ public class AppInitializer {
     private final LoadUserInputBoundary loadUserLocalInteractor;
     private final NavigateGameInteractor navigateGameInteractor;
 
-    public AppInitializer(View view, IGameDataAccess gameDataAccess, LoadUserInputBoundary loadUserLocalInteractor, NavigateGameInteractor navigateGameInteractor) {
+    public AppInitializer(final View view, final IGameDataAccess gameDataAccess,
+            final LoadUserInputBoundary loadUserLocalInteractor,
+            final NavigateGameInteractor navigateGameInteractor) {
         this.view = view;
         this.gameDataAccess = gameDataAccess;
         this.loadUserLocalInteractor = loadUserLocalInteractor;
@@ -23,8 +25,11 @@ public class AppInitializer {
         // Trigger interactor to initially populate the squares
         navigateGameInteractor.setMove(0);
 
-        // Reopen the last user from the previous session, using their saved games
-        loadUserLocalInteractor.execute(new LoadUserInputData(gameDataAccess.getLastUsername()));
+        // Reopen the last user from the previous session, using their saved
+        // games
+        loadUserLocalInteractor
+                .execute(new LoadUserInputData(
+                gameDataAccess.getLastUsername()));
 
         view.show();
     }

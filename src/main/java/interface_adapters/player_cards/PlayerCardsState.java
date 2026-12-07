@@ -2,28 +2,34 @@ package interface_adapters.player_cards;
 
 import interface_adapters.DefaultViewstate;
 
-import java.awt.*;
+import java.awt.Color;
 
 public class PlayerCardsState extends DefaultViewstate {
+    private static final int DEFAULT_SIZE = 60;
+    private static final Color DEFAULT_BACKGROUND = new Color(72, 80, 84);
+
     private String userPlayerPfp = "";
     private String opponentPlayerPfp = "";
     private String userName = "No game loaded";
     private String opponentName = "No game loaded";
     private int userElo = 0;
     private int opponentElo = 0;
-    private int size = 60;
-    private Color background = new Color(72, 80, 84);
+    private int size = DEFAULT_SIZE;
+    private Color background = DEFAULT_BACKGROUND;
 
-    public PlayerCardsState(String userPlayerPfp, String opponentPlayerPfp, String userName, String opponentName,
-                            int userElo, int opponentElo, int size, Color background) {
+    public PlayerCardsState(
+            final String userPlayerPfp,
+            final String opponentPlayerPfp,
+            final String userName,
+            final String opponentName,
+            final int userElo,
+            final int opponentElo) {
         this.userPlayerPfp = userPlayerPfp;
         this.opponentPlayerPfp = opponentPlayerPfp;
         this.userName = userName;
         this.opponentName = opponentName;
         this.userElo = userElo;
         this.opponentElo = opponentElo;
-        this.size = size;
-        this.background = background;
     }
 
     /**
@@ -37,7 +43,7 @@ public class PlayerCardsState extends DefaultViewstate {
      * Changes every value from another state into this one.
      * @param state the state to copy from
      */
-    public void setState(PlayerCardsState state) {
+    public void setState(final PlayerCardsState state) {
         this.userPlayerPfp = state.getUserPlayerPfp();
         this.opponentPlayerPfp = state.getOpponentPlayerPfp();
         this.userName = state.getUserName();
@@ -60,7 +66,7 @@ public class PlayerCardsState extends DefaultViewstate {
      * Sets the user's profile picture URL.
      * @param userPlayerPfp the user's profile picture URL
      */
-    public void setUserPlayerPfp(String userPlayerPfp) {
+    public void setUserPlayerPfp(final String userPlayerPfp) {
         this.userPlayerPfp = userPlayerPfp;
     }
 
@@ -76,7 +82,7 @@ public class PlayerCardsState extends DefaultViewstate {
      * Sets the opponent's profile picture URL.
      * @param opponentPlayerPfp the opponent's profile picture URL
      */
-    public void setOpponentPlayerPfp(String opponentPlayerPfp) {
+    public void setOpponentPlayerPfp(final String opponentPlayerPfp) {
         this.opponentPlayerPfp = opponentPlayerPfp;
     }
 
@@ -92,7 +98,7 @@ public class PlayerCardsState extends DefaultViewstate {
      * Sets the user's username.
      * @param userName the user's username
      */
-    public void setUserName(String userName) {
+    public void setUserName(final String userName) {
         this.userName = userName;
     }
 
@@ -108,7 +114,7 @@ public class PlayerCardsState extends DefaultViewstate {
      * Sets the opponent's username.
      * @param opponentName the opponent's username
      */
-    public void setOpponentName(String opponentName) {
+    public void setOpponentName(final String opponentName) {
         this.opponentName = opponentName;
     }
 
@@ -124,7 +130,7 @@ public class PlayerCardsState extends DefaultViewstate {
      * Sets the user's rating.
      * @param userElo the user's rating
      */
-    public void setUserElo(int userElo) {
+    public void setUserElo(final int userElo) {
         this.userElo = userElo;
     }
 
@@ -140,7 +146,7 @@ public class PlayerCardsState extends DefaultViewstate {
      * Sets the opponent's rating.
      * @param opponentElo the opponent's rating
      */
-    public void setOpponentElo(int opponentElo) {
+    public void setOpponentElo(final int opponentElo) {
         this.opponentElo = opponentElo;
     }
 
@@ -156,7 +162,7 @@ public class PlayerCardsState extends DefaultViewstate {
      * Sets the height of the profile pictures in pixels.
      * @param size the picture size in pixels
      */
-    public void setSize(int size) {
+    public void setSize(final int size) {
         this.size = size;
     }
 
@@ -168,12 +174,11 @@ public class PlayerCardsState extends DefaultViewstate {
         return background;
     }
 
-
     /**
      * Sets the background color of the player cards.
      * @param background the cards' background color
      */
-    public void setBackground(Color background) {
+    public void setBackground(final Color background) {
         this.background = background;
     }
 }

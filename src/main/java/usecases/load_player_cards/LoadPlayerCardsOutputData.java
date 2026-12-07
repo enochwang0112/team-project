@@ -9,7 +9,10 @@ public class LoadPlayerCardsOutputData {
     private final int opponentElo;
     private final boolean success;
 
-    public LoadPlayerCardsOutputData(String userPfp, String opponentPfp, String userName, String opponentName, int userElo, int opponentElo, boolean success) {
+    public LoadPlayerCardsOutputData(final String userPfp,
+            final String opponentPfp, final String userName,
+            final String opponentName, final int userElo, final int opponentElo,
+            final boolean success) {
         this.userPfp = userPfp;
         this.opponentPfp = opponentPfp;
         this.userName = userName;

@@ -1,7 +1,6 @@
 package usecases.navigate_game;
 
 import entities.ChessGame;
-// TODO: Requires the IActiveGameStorage and IUserStorage interfaces.
 import usecases.storage_interfaces.IActiveGameStorage;
 import usecases.storage_interfaces.IUserStorage;
 
@@ -16,12 +15,13 @@ public class NavigateGameInteractor implements NavigateGameInputBoundary {
      * Creates the use case with its output and storage dependencies.
      *
      * @param presenter output boundary for navigation results
-     * @param activeGameStorage storage for the active game and its current position index
+     * @param activeGameStorage storage for the active game and its current
+     *     position index
      * @param userStorage storage for the selected username
      */
-    public NavigateGameInteractor(NavigateGameOutputBoundary presenter,
-                                  IActiveGameStorage activeGameStorage,
-                                  IUserStorage userStorage) {
+    public NavigateGameInteractor(final NavigateGameOutputBoundary presenter,
+                                  final IActiveGameStorage activeGameStorage,
+                                  final IUserStorage userStorage) {
         this.activeGameStorage = activeGameStorage;
         this.presenter = presenter;
         this.userStorage = userStorage;
@@ -47,18 +47,20 @@ public class NavigateGameInteractor implements NavigateGameInputBoundary {
 
     /**
      * Selects and publishes a position.
-     * The active game, its position list and the selected username must be available.
-     * An out-of-range index publishes a failure and leaves the stored index unchanged.
+     * The active game, its position list and the selected username must be
+     * available. An out-of-range index publishes a failure and leaves the
+     * stored index unchanged.
      *
      * @param moveNum zero-based index in the active game's list of positions
      */
     @Override
-    public void setMove(int moveNum) {
+    public void setMove(final int moveNum) {
         ChessGame game = this.activeGameStorage.getActiveGame();
         ArrayList<String> moveList = game.getBoardStateList();
         int gameLength = moveList.size();
         if (moveNum >= gameLength || moveNum < 0) {
-            presenter.setBoardState(new NavigateGameOutputData("", false, false, false));
+            presenter.setBoardState(
+                    new NavigateGameOutputData("", false, false, false));
         } else {
             String fenMove = moveList.get(moveNum);
             activeGameStorage.setCurrentMove(moveNum);
@@ -66,7 +68,9 @@ public class NavigateGameInteractor implements NavigateGameInputBoundary {
             boolean isWhite = username.equalsIgnoreCase(game.getWhiteUser());
             boolean isBlack = username.equalsIgnoreCase(game.getBlackUser());
 
-            presenter.setBoardState(new NavigateGameOutputData(fenMove, isWhite, isBlack, true));
+            presenter.setBoardState(
+                    new NavigateGameOutputData(fenMove, isWhite, isBlack,
+                    true));
         }
     }
 }

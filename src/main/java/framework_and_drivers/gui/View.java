@@ -12,10 +12,19 @@ import interface_adapters.load.month_list.MonthListController;
 import interface_adapters.load.month_list.MonthListViewModel;
 import interface_adapters.player_cards.PlayerCardsViewModel;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
 
 public class View {
+    private static final int PADDING_VERTICAL = 20;
+    private static final int PADDING_HORIZONTAL = 15;
+    private static final Color BACKGROUND = new Color(45, 52, 54);
+
     private final JFrame frame = new JFrame();
     // UI Elements
     private final ChessBoard chessBoard;
@@ -30,17 +39,18 @@ public class View {
      * Builds the window and connects each part of it to its view model.
      *
      * @param boardViewModel       view model for the chessboard
-     * @param monthListViewModel   view model for the username field and month list
+     * @param loadUserViewModel    view model for the username field
+     * @param monthListViewModel   view model for the month list
      * @param gamesListViewModel   view model for the game list
      * @param playerCardsViewModel view model for the two player cards
      * @param gameEvalViewModel    view model for the evaluation bar
      */
-    public View(BoardViewModel boardViewModel,
-                LoadUserViewModel loadUserViewModel,
-                MonthListViewModel monthListViewModel,
-                GamesListViewModel gamesListViewModel,
-                PlayerCardsViewModel playerCardsViewModel,
-                GameEvalViewModel gameEvalViewModel) {
+    public View(final BoardViewModel boardViewModel,
+                final LoadUserViewModel loadUserViewModel,
+                final MonthListViewModel monthListViewModel,
+                final GamesListViewModel gamesListViewModel,
+                final PlayerCardsViewModel playerCardsViewModel,
+                final GameEvalViewModel gameEvalViewModel) {
         // User input panel
         JPanel inputPanel = new JPanel();
         userLoader = new UserLoader(loadUserViewModel);
@@ -53,7 +63,8 @@ public class View {
         PlayerCard playerCardTop = new PlayerCard();
         PlayerCard playerCardBottom = new PlayerCard();
         playerCardsManager =
-                new PlayerCardsManager(playerCardBottom, playerCardTop, playerCardsViewModel);
+                new PlayerCardsManager(playerCardBottom, playerCardTop,
+                        playerCardsViewModel);
         chessBoard = new ChessBoard(boardViewModel);
         analysisBar = new AnalysisBar(gameEvalViewModel);
 
@@ -64,8 +75,9 @@ public class View {
         gameMoveScroller.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.Y_AXIS));
-        inputPanel.setBackground(new Color(45, 52, 54));
-        inputPanel.setBorder(BorderFactory.createEmptyBorder(20, 15, 20, 15));
+        inputPanel.setBackground(BACKGROUND);
+        inputPanel.setBorder(BorderFactory.createEmptyBorder(PADDING_VERTICAL,
+                PADDING_HORIZONTAL, PADDING_VERTICAL, PADDING_HORIZONTAL));
 
         gamePanel.setLayout(new BoxLayout(gamePanel, BoxLayout.Y_AXIS));
 
@@ -94,14 +106,16 @@ public class View {
      * @param userLoadController  loads a user's games (Load Archives button)
      * @param monthLoadController loads a month's games (month list)
      * @param gameLoadController  opens a game (Load Game button)
-     * @param replayController    moves through the game (previous and next buttons)
+     * @param replayController moves through the game (previous and next
+     *     buttons)
      * @param evaluateController  evaluates the position shown on the board
      */
-    public void setControllers(LoadUserController userLoadController,
-                               LoadGameController gameLoadController,
-                               MonthListController monthLoadController,
-                               NavigateController replayController,
-                               EvaluatePositionController evaluateController) {
+    public void setControllers(
+            final LoadUserController userLoadController,
+            final LoadGameController gameLoadController,
+            final MonthListController monthLoadController,
+            final NavigateController replayController,
+            final EvaluatePositionController evaluateController) {
         userLoader.setController(userLoadController);
         monthSelector.setController(monthLoadController);
         gameSelector.setController(gameLoadController);

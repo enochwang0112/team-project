@@ -15,9 +15,10 @@ public class LoadPlayerCardsInteractor implements LoadPlayerCardsInputBoundary {
      * @param profileRepo where profile picture URLs come from
      * @param userStorage holds the username that was searched
      */
-    public LoadPlayerCardsInteractor(LoadPlayerCardsOutputBoundary presenter,
-                                     IUserProfileRepo profileRepo,
-                                     IUserStorage userStorage) {
+    public LoadPlayerCardsInteractor(
+            final LoadPlayerCardsOutputBoundary presenter,
+            final IUserProfileRepo profileRepo,
+            final IUserStorage userStorage) {
         this.presenter = presenter;
         this.profileRepo = profileRepo;
         this.userStorage = userStorage;
@@ -30,12 +31,15 @@ public class LoadPlayerCardsInteractor implements LoadPlayerCardsInputBoundary {
      * @param inputData the White and Black players' names and ratings
      */
     @Override
-    public void execute(LoadPlayerCardsInputData inputData) {
+    public void execute(final LoadPlayerCardsInputData inputData) {
         try {
-            String whitePfp = profileRepo.getProfilePicture(inputData.getWhiteName());
-            String blackPfp = profileRepo.getProfilePicture(inputData.getBlackName());
+            String whitePfp =
+                    profileRepo.getProfilePicture(inputData.getWhiteName());
+            String blackPfp =
+                    profileRepo.getProfilePicture(inputData.getBlackName());
             boolean userIsBlack =
-                    inputData.getBlackName().equalsIgnoreCase(userStorage.getUsername());
+                    inputData.getBlackName()
+                            .equalsIgnoreCase(userStorage.getUsername());
 
             if (userIsBlack) {
                 presenter.loadPlayerCards(new LoadPlayerCardsOutputData(

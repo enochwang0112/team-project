@@ -2,7 +2,6 @@ package usecases.storage_interfaces;
 
 import entities.ChessGame;
 import java.util.List;
-import java.util.ArrayList;
 
 /**
  * Saves a user's games so they can be loaded again after the app is closed.

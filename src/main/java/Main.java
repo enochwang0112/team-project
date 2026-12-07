@@ -31,11 +31,15 @@ import usecases.load_player_cards.LoadPlayerCardsInteractor;
 import usecases.load_user.LoadUserInteractor;
 import usecases.navigate_game.NavigateGameInteractor;
 
-import javax.swing.*;
+import javax.swing.SwingUtilities;
 import java.net.http.HttpClient;
 
-public class Main {
-    public static void main(String[] args) {
+public final class Main {
+    private Main() {
+        // Only static methods, so this class is never instantiated
+    }
+
+    public static void main(final String[] args) {
         SwingUtilities.invokeLater(() -> {
             // HttpClient
             HttpClient client = HttpClient.newHttpClient();
@@ -47,7 +51,9 @@ public class Main {
             ChessAPI chessAPI = new ChessAPI(fenConverter, client);
             StockfishAPI stockfishAPI = new StockfishAPI(client);
             FileGameDataAccess gameDataAccess = new FileGameDataAccess("data");
-            CombinedUserDataAccess combinedUserDataAccess = new CombinedUserDataAccess(gameDataAccess, chessAPI, gameDataAccess);
+            CombinedUserDataAccess combinedUserDataAccess =
+                    new CombinedUserDataAccess(gameDataAccess, chessAPI,
+                    gameDataAccess);
 
             // Session Memory
             SessionMemory sessionMemory = new SessionMemory();
@@ -57,33 +63,59 @@ public class Main {
             LoadUserViewModel loadUserViewModel = new LoadUserViewModel();
             MonthListViewModel monthListViewModel = new MonthListViewModel();
             GamesListViewModel gamesListViewModel = new GamesListViewModel();
-            PlayerCardsViewModel playerCardsViewModel = new PlayerCardsViewModel();
+            PlayerCardsViewModel playerCardsViewModel =
+                    new PlayerCardsViewModel();
             GameEvalViewModel gameEvalViewModel = new GameEvalViewModel();
 
             // Presenters
-            MonthListPresenter monthListPresenter = new MonthListPresenter(monthListViewModel);
-            LoadUserPresenter loadUserPresenter = new LoadUserPresenter(loadUserViewModel);
-            BoardPresenter navigateGamePresenter = new BoardPresenter(navigateGameViewModel, fenConverter);
-            GamesListPresenter gamesListPresenter = new GamesListPresenter(gamesListViewModel);
-            PlayerCardsPresenter playerCardsPresenter = new PlayerCardsPresenter(playerCardsViewModel);
-            GameEvalPresenter gameEvalPresenter = new GameEvalPresenter(gameEvalViewModel);
+            MonthListPresenter monthListPresenter =
+                    new MonthListPresenter(monthListViewModel);
+            LoadUserPresenter loadUserPresenter =
+                    new LoadUserPresenter(loadUserViewModel);
+            BoardPresenter navigateGamePresenter =
+                    new BoardPresenter(navigateGameViewModel, fenConverter);
+            GamesListPresenter gamesListPresenter =
+                    new GamesListPresenter(gamesListViewModel);
+            PlayerCardsPresenter playerCardsPresenter =
+                    new PlayerCardsPresenter(playerCardsViewModel);
+            GameEvalPresenter gameEvalPresenter =
+                    new GameEvalPresenter(gameEvalViewModel);
 
             // Interactors
-            EvaluatePositionInteractor evaluatePositionInteractor = new EvaluatePositionInteractor(gameEvalPresenter, stockfishAPI, sessionMemory);
-            NavigateGameInteractor navigateGameInteractor = new NavigateGameInteractor(navigateGamePresenter, sessionMemory, sessionMemory);
-            LoadPlayerCardsInteractor loadPlayerCardsInteractor = new LoadPlayerCardsInteractor(playerCardsPresenter, chessAPI, sessionMemory);
-            LoadGameInteractor loadGameInteractor = new LoadGameInteractor(navigateGameInteractor, loadPlayerCardsInteractor, sessionMemory, sessionMemory);
-            LoadMonthListInteractor loadMonthListInteractor = new LoadMonthListInteractor(monthListPresenter);
-            LoadGamesListInteractor loadGamesListInteractor = new LoadGamesListInteractor(sessionMemory, sessionMemory, gamesListPresenter);
-            LoadUserInteractor loadUserInteractor = new LoadUserInteractor(loadMonthListInteractor, loadGamesListInteractor, loadUserPresenter, combinedUserDataAccess, sessionMemory, sessionMemory, gameDataAccess);
-
+            EvaluatePositionInteractor evaluatePositionInteractor =
+                    new EvaluatePositionInteractor(gameEvalPresenter,
+                    stockfishAPI, sessionMemory);
+            NavigateGameInteractor navigateGameInteractor =
+                    new NavigateGameInteractor(navigateGamePresenter,
+                    sessionMemory, sessionMemory);
+            LoadPlayerCardsInteractor loadPlayerCardsInteractor =
+                    new LoadPlayerCardsInteractor(playerCardsPresenter,
+                    chessAPI, sessionMemory);
+            LoadGameInteractor loadGameInteractor =
+                    new LoadGameInteractor(navigateGameInteractor,
+                    loadPlayerCardsInteractor, sessionMemory, sessionMemory);
+            LoadMonthListInteractor loadMonthListInteractor =
+                    new LoadMonthListInteractor(monthListPresenter);
+            LoadGamesListInteractor loadGamesListInteractor =
+                    new LoadGamesListInteractor(sessionMemory, sessionMemory,
+                    gamesListPresenter);
+            LoadUserInteractor loadUserInteractor =
+                    new LoadUserInteractor(loadMonthListInteractor,
+                    loadGamesListInteractor, loadUserPresenter,
+                    combinedUserDataAccess, sessionMemory, sessionMemory,
+                    gameDataAccess);
 
             // Controllers
-            NavigateController navigateController = new NavigateController(navigateGameInteractor);
-            LoadGameController gameLoadController = new LoadGameController(loadGameInteractor);
-            MonthListController monthListController = new MonthListController(loadGamesListInteractor);
-            LoadUserController userLoadController = new LoadUserController(loadUserInteractor);
-            EvaluatePositionController evaluateController = new EvaluatePositionController(evaluatePositionInteractor);
+            NavigateController navigateController =
+                    new NavigateController(navigateGameInteractor);
+            LoadGameController gameLoadController =
+                    new LoadGameController(loadGameInteractor);
+            MonthListController monthListController =
+                    new MonthListController(loadGamesListInteractor);
+            LoadUserController userLoadController =
+                    new LoadUserController(loadUserInteractor);
+            EvaluatePositionController evaluateController =
+                    new EvaluatePositionController(evaluatePositionInteractor);
 
             // Views
             View view = new View(navigateGameViewModel,
@@ -99,7 +131,9 @@ public class Main {
                     evaluateController);
 
             // Start the app
-            AppInitializer appInitializer = new AppInitializer(view, gameDataAccess, loadUserInteractor, navigateGameInteractor);
+            AppInitializer appInitializer =
+                    new AppInitializer(view, gameDataAccess, loadUserInteractor,
+                    navigateGameInteractor);
             appInitializer.start();
         });
     }

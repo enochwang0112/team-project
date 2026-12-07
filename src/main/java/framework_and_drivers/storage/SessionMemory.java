@@ -9,7 +9,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class SessionMemory implements IGameArchiveStorage, IActiveGameStorage, IUserStorage {
+public class SessionMemory
+        implements IGameArchiveStorage, IActiveGameStorage, IUserStorage {
 
     private HashMap<String, List<ChessGame>> gameArchive = new HashMap<>();
     private ChessGame activeGame = new ChessGame();
@@ -18,7 +19,7 @@ public class SessionMemory implements IGameArchiveStorage, IActiveGameStorage, I
     private String month = "1970/01";
 
     @Override
-    public List<ChessGame> getGames(String month) {
+    public List<ChessGame> getGames(final String month) {
         List<ChessGame> games = this.gameArchive.get(month);
         if (games != null) {
             return games;
@@ -27,7 +28,7 @@ public class SessionMemory implements IGameArchiveStorage, IActiveGameStorage, I
     }
 
     @Override
-    public void setGames(HashMap<String, List<ChessGame>> games) {
+    public void setGames(final HashMap<String, List<ChessGame>> games) {
         this.gameArchive = games;
     }
 
@@ -37,7 +38,7 @@ public class SessionMemory implements IGameArchiveStorage, IActiveGameStorage, I
     }
 
     @Override
-    public void setMonth(String month) {
+    public void setMonth(final String month) {
         this.month = month;
     }
 
@@ -47,7 +48,7 @@ public class SessionMemory implements IGameArchiveStorage, IActiveGameStorage, I
     }
 
     @Override
-    public void setActiveGame(ChessGame game) {
+    public void setActiveGame(final ChessGame game) {
         this.activeGame = game;
     }
 
@@ -55,7 +56,7 @@ public class SessionMemory implements IGameArchiveStorage, IActiveGameStorage, I
         return this.currentMove;
     }
 
-    public void setCurrentMove(int currentMove) {
+    public void setCurrentMove(final int currentMove) {
         this.currentMove = currentMove;
     }
 
@@ -65,7 +66,7 @@ public class SessionMemory implements IGameArchiveStorage, IActiveGameStorage, I
     }
 
     @Override
-    public void setUsername(String username) {
+    public void setUsername(final String username) {
         this.username = username;
     }
 }

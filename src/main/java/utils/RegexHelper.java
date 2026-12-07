@@ -6,9 +6,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.logging.Logger;
 
+public final class RegexHelper {
+    private static final Logger LOGGER =
+            Logger.getLogger(RegexHelper.class.getName());
 
-public class RegexHelper {
-    private static final Logger logger = Logger.getLogger(RegexHelper.class.getName());
+    private RegexHelper() {
+        // Only static methods, so this class is never instantiated
+    }
 
     /**
      * Parses text for all matches with the regex pattern regex.
@@ -17,7 +21,8 @@ public class RegexHelper {
      * @param text  The text to be parsed
      * @return      An ArrayList with all matches of regex in text
      */
-    public static ArrayList<String> parseRegex (String regex, String text){
+    public static ArrayList<String> parseRegex(final String regex,
+            final String text) {
         ArrayList<String> matchedStrings = new ArrayList<>();
         try {
             Pattern pattern = Pattern.compile(regex);
@@ -26,7 +31,7 @@ public class RegexHelper {
                 matchedStrings.add(matcher.group());
             }
         } catch (Exception e) {
-            logger.warning(e.getMessage());
+            LOGGER.warning(e.getMessage());
         }
 
         return matchedStrings;
@@ -38,7 +43,7 @@ public class RegexHelper {
      * Example:
      * <pre>{@code
      * RegexHelper.replace("\\d", "12345",
-     *          x -> String.valueOf(Integer.parseInt(x) + 1)); // Returns "23456"
+     * x -> String.valueOf(Integer.parseInt(x) + 1)); // Returns "23456"
      * }</pre>
      *
      * @param regex    The regex pattern to use
@@ -46,13 +51,14 @@ public class RegexHelper {
      * @param replacer The function to replace with
      * @return The text after replacement
      */
-    public static String replace (String regex, String text, Function<String, String> replacer){
+    public static String replace(final String regex, final String text,
+            final Function<String, String> replacer) {
         try {
             Pattern pattern = Pattern.compile(regex);
             Matcher matcher = pattern.matcher(text);
             return matcher.replaceAll(match -> replacer.apply(match.group()));
-        } catch (Exception e){
-            logger.warning(e.getMessage());
+        } catch (Exception e) {
+            LOGGER.warning(e.getMessage());
             return "";
         }
     }

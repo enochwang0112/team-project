@@ -13,11 +13,12 @@ import java.util.List;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
-import framework_and_drivers.gui.PlayerCard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class PlayerCardTest {
+    private static final int RATING = 1500;
+    private static final int PHOTO_SIZE = 10;
 
     private PlayerCard card;
 
@@ -26,7 +27,7 @@ class PlayerCardTest {
         card = new PlayerCard();
     }
 
-    static List<JLabel> labels(Container container) {
+    static List<JLabel> labels(final Container container) {
         List<JLabel> found = new ArrayList<>();
         for (Component child : container.getComponents()) {
             if (child instanceof JLabel) {
@@ -56,14 +57,17 @@ class PlayerCardTest {
 
     @Test
     void setRatingShowsTheRatingWithLabel() {
-        card.setRating(1500);
+        card.setRating(RATING);
 
-        assertEquals("Rating: 1500", labels(card).get(2).getText());
+        assertEquals("Rating: " + RATING, labels(card).get(2).getText());
     }
 
     @Test
     void setPhotoShowsThePicture() {
-        ImageIcon photo = new ImageIcon(new BufferedImage(10, 10, BufferedImage.TYPE_INT_RGB));
+        ImageIcon photo =
+                new ImageIcon(
+                new BufferedImage(PHOTO_SIZE, PHOTO_SIZE,
+                BufferedImage.TYPE_INT_RGB));
 
         card.setPhoto(photo);
 
@@ -75,6 +79,7 @@ class PlayerCardTest {
         card.setBackgroundColor(Color.BLACK);
 
         assertEquals(Color.BLACK, card.getBackground());
-        assertEquals(Color.BLACK, labels(card).get(1).getParent().getBackground());
+        assertEquals(Color.BLACK,
+                labels(card).get(1).getParent().getBackground());
     }
 }

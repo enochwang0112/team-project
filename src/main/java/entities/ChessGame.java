@@ -4,10 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * represents a chess game
+ * represents a chess game.
  */
 
 public class ChessGame {
+    private static final String STARTING_POSITION =
+            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
     private ArrayList<String> boardStateList;
     private String date;
     private String whiteUser;
@@ -16,10 +19,10 @@ public class ChessGame {
     private int blackRating;
 
     /**
-     * constructs a default blank chess game
+     * constructs a default blank chess game.
      */
     public ChessGame() {
-        this.boardStateList = new ArrayList<>(List.of("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"));
+        this.boardStateList = new ArrayList<>(List.of(STARTING_POSITION));
         this.date = "1970/01";
         this.whiteUser = "White";
         this.blackUser = "Black";
@@ -28,7 +31,7 @@ public class ChessGame {
     }
 
     /**
-     * constructs a chess game with the specified board states and metadata
+     * constructs a chess game with the specified board states and metadata.
      * @param boardStateList list of board states
      * @param date date of the game
      * @param whiteUser username of the white player
@@ -36,12 +39,12 @@ public class ChessGame {
      * @param whiteRating rating of the white player
      * @param blackRating rating of the black player
      */
-    public ChessGame(ArrayList<String> boardStateList,
-                     String date,
-                     String whiteUser,
-                     String blackUser,
-                     int whiteRating,
-                     int blackRating) {
+    public ChessGame(final ArrayList<String> boardStateList,
+                     final String date,
+                     final String whiteUser,
+                     final String blackUser,
+                     final int whiteRating,
+                     final int blackRating) {
         this.boardStateList = boardStateList;
         this.date = date;
         this.whiteUser = whiteUser;
@@ -51,7 +54,7 @@ public class ChessGame {
     }
 
     /**
-     * returns the date of the chess game
+     * returns the date of the chess game.
      * @return the date of the chess game
      */
     public String getDate() {
@@ -59,15 +62,15 @@ public class ChessGame {
     }
 
     /**
-     * sets the date of the chess game
+     * sets the date of the chess game.
      * @param date the date of game sets
      */
-    public void setDate(String date) {
+    public void setDate(final String date) {
         this.date = date;
     }
 
     /**
-     * returns the list of board states for this game
+     * returns the list of board states for this game.
      * @return the list of board states for this game
      */
     public ArrayList<String> getBoardStateList() {
@@ -75,15 +78,15 @@ public class ChessGame {
     }
 
     /**
-     * sets the list of board states for this game
+     * sets the list of board states for this game.
      * @param boardStateList the list of FEN Strings sets
      */
-    public void setBoardStateList(ArrayList<String> boardStateList) {
+    public void setBoardStateList(final ArrayList<String> boardStateList) {
         this.boardStateList = boardStateList;
     }
 
     /**
-     * returns the username of the player controlling black pieces
+     * returns the username of the player controlling black pieces.
      * @return the username of the black player
      */
     public String getBlackUser() {
@@ -91,15 +94,15 @@ public class ChessGame {
     }
 
     /**
-     * sets the user of the player controlling black pieces
+     * sets the user of the player controlling black pieces.
      * @param blackUser the black player's username to set
      */
-    public void setBlackUser(String blackUser) {
+    public void setBlackUser(final String blackUser) {
         this.blackUser = blackUser;
     }
 
     /**
-     * returns the user of the player controlling white pieces
+     * returns the user of the player controlling white pieces.
      * @return the white player's username
      */
     public String getWhiteUser() {
@@ -107,15 +110,15 @@ public class ChessGame {
     }
 
     /**
-     * sets the user of the player controlling white pieces
+     * sets the user of the player controlling white pieces.
      * @param whiteUser the white player's name to set
      */
-    public void setWhiteUser(String whiteUser) {
+    public void setWhiteUser(final String whiteUser) {
         this.whiteUser = whiteUser;
     }
 
     /**
-     * returns the rating of the black player
+     * returns the rating of the black player.
      * @return the rating of the black player
      */
     public int getBlackRating() {
@@ -123,15 +126,15 @@ public class ChessGame {
     }
 
     /**
-     * sets the rating of the black player
+     * sets the rating of the black player.
      * @param blackRating the rating of the black player to set
      */
-    public void setBlackRating(int blackRating) {
+    public void setBlackRating(final int blackRating) {
         this.blackRating = blackRating;
     }
 
     /**
-     * returns the rating of the white player
+     * returns the rating of the white player.
      * @return the rating of the white player
      */
     public int getWhiteRating() {
@@ -139,10 +142,10 @@ public class ChessGame {
     }
 
     /**
-     * sets the rating of the white player
+     * sets the rating of the white player.
      * @param whiteRating the rating of the white player to set
      */
-    public void setWhiteRating(int whiteRating) {
+    public void setWhiteRating(final int whiteRating) {
         this.whiteRating = whiteRating;
     }
 }

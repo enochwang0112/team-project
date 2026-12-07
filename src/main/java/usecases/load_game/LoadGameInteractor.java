@@ -22,10 +22,11 @@ public class LoadGameInteractor implements LoadGameInputBoundary {
      * @param gameArchiveStorage        holds the selected month's games
      * @param activeGameStorage         where the opened game is stored
      */
-    public LoadGameInteractor(NavigateGameInputBoundary navigateGameInteractor,
-                              LoadPlayerCardsInputBoundary loadPlayerCardsInteractor,
-                              IGameArchiveStorage gameArchiveStorage,
-                              IActiveGameStorage activeGameStorage) {
+    public LoadGameInteractor(
+            final NavigateGameInputBoundary navigateGameInteractor,
+            final LoadPlayerCardsInputBoundary loadPlayerCardsInteractor,
+            final IGameArchiveStorage gameArchiveStorage,
+            final IActiveGameStorage activeGameStorage) {
         this.navigateGameInteractor = navigateGameInteractor;
         this.loadPlayerCardsInteractor = loadPlayerCardsInteractor;
         this.gameArchiveStorage = gameArchiveStorage;
@@ -37,11 +38,13 @@ public class LoadGameInteractor implements LoadGameInputBoundary {
      * shows its starting position and loads both players' cards.
      * An index outside the list is ignored, so the current game stays open.
      *
-     * @param gameNum index of the game in the selected month's list (0 is the first game)
+     * @param gameNum index of the game in the selected month's list (0 is the
+     *     first game)
      */
     @Override
-    public void execute(int gameNum) {
-        List<ChessGame> games = gameArchiveStorage.getGames(gameArchiveStorage.getMonth());
+    public void execute(final int gameNum) {
+        List<ChessGame> games =
+                gameArchiveStorage.getGames(gameArchiveStorage.getMonth());
         if (gameNum < 0 || gameNum >= games.size()) {
             return;
         }

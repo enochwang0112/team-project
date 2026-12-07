@@ -4,7 +4,8 @@ public class EvaluatePositionOutputData {
     private double evaluation;
     private boolean success;
 
-    public EvaluatePositionOutputData(double evaluation, boolean success) {
+    public EvaluatePositionOutputData(final double evaluation,
+            final boolean success) {
         this.evaluation = evaluation;
         this.success = success;
     }

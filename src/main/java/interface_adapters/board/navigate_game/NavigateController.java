@@ -10,21 +10,22 @@ public class NavigateController {
      *
      * @param navigateGameInteractor input boundary for navigation
      */
-    public NavigateController(NavigateGameInputBoundary navigateGameInteractor){
+    public NavigateController(
+            final NavigateGameInputBoundary navigateGameInteractor) {
         this.navigateGameInteractor = navigateGameInteractor;
     }
 
     /**
      * Requests the position after the current position.
      */
-    public void nextMove(){
+    public void nextMove() {
         navigateGameInteractor.nextMove();
     }
 
     /**
      * Requests the position before the current position.
      */
-    public void prevMove(){
+    public void prevMove() {
         navigateGameInteractor.prevMove();
     }
 
@@ -33,7 +34,7 @@ public class NavigateController {
      *
      * @param moveNum zero-based index of the requested position
      */
-    public void setMove(int moveNum){
+    public void setMove(final int moveNum) {
         navigateGameInteractor.setMove(moveNum);
     }
 }

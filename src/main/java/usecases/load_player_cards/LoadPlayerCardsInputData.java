@@ -14,7 +14,8 @@ public class LoadPlayerCardsInputData {
      * @param whiteElo  rating of the white player
      * @param blackElo  rating of the black player
      */
-    public LoadPlayerCardsInputData(String whiteName, String blackName, int whiteElo, int blackElo) {
+    public LoadPlayerCardsInputData(final String whiteName,
+            final String blackName, final int whiteElo, final int blackElo) {
         this.whiteName = whiteName;
         this.blackName = blackName;
         this.whiteElo = whiteElo;

@@ -1,6 +1,6 @@
 package interface_adapters.board;
 
-import java.awt.*;
+import java.awt.Color;
 
 public class BoardGameState {
     private final int squareSize = 60;
@@ -13,7 +13,7 @@ public class BoardGameState {
         return boardState;
     }
 
-    public void setBoardState(char[][] boardState) {
+    public void setBoardState(final char[][] boardState) {
         this.boardState = boardState;
     }
 

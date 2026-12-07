@@ -4,19 +4,31 @@ import interface_adapters.load.month_list.MonthListController;
 import interface_adapters.load.month_list.MonthListViewModel;
 import interface_adapters.load.month_list.MonthListViewModelListener;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import java.awt.Component;
 
-public class MonthSelector extends JPanel implements MonthListViewModelListener {
+public class MonthSelector extends JPanel
+        implements MonthListViewModelListener {
+    private static final int PADDING_VERTICAL = 20;
+    private static final int PADDING_HORIZONTAL = 15;
+    private static final int LABEL_GAP = 8;
+
     private MonthListController controller;
     private final MonthListViewModel viewModel;
     private final JComboBox<String> monthSelector;
 
     /**
-     * Constructs a selector bound to the given view model with a month label and month selector
+     * Constructs a selector bound to the given view model with a month label
+     * and month selector.
      * @param viewModel view model providing the list of months
      */
-    public MonthSelector(MonthListViewModel viewModel) {
+    public MonthSelector(final MonthListViewModel viewModel) {
         this.viewModel = viewModel;
         this.controller = null;
         viewModel.addListener(this);
@@ -24,7 +36,9 @@ public class MonthSelector extends JPanel implements MonthListViewModelListener 
         setBackground(viewModel.getState().getBackground());
         setForeground(viewModel.getState().getForeground());
 
-        setBorder(BorderFactory.createEmptyBorder(20, 15, 20, 15));
+        setBorder(BorderFactory
+                .createEmptyBorder(PADDING_VERTICAL, PADDING_HORIZONTAL,
+                PADDING_VERTICAL, PADDING_HORIZONTAL));
 
         JLabel monthInfo = new JLabel(viewModel.getState().getMonthInfoText());
         monthInfo.setForeground(viewModel.getState().getForeground());
@@ -44,22 +58,24 @@ public class MonthSelector extends JPanel implements MonthListViewModelListener 
         });
 
         add(monthInfo);
-        add(Box.createVerticalStrut(8));
+        add(Box.createVerticalStrut(LABEL_GAP));
         add(monthSelector);
     }
     /**
-     * Sets the controller that can handle a month selection
+     * Sets the controller that can handle a month selection.
      * @param controller the controller used when a month is selected
      */
-    public void setController(MonthListController controller) {
+    public void setController(final MonthListController controller) {
         this.controller = controller;
     }
 
     /**
-     * Refreshes the panel when there is a change in the month list view model
+     * Refreshes the panel when there is a change in the month list view model.
      */
     @Override
     public void monthListChanged() {
-        monthSelector.setModel(new DefaultComboBoxModel<>(viewModel.getState().getMonths()));
+        monthSelector
+                .setModel(new DefaultComboBoxModel<>(
+                viewModel.getState().getMonths()));
     }
 }

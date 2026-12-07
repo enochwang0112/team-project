@@ -1,15 +1,19 @@
 package usecases.navigate_game;
 
 import entities.ChessGame;
-// TODO: Requires SessionMemory for the in-memory test fixture.
 import framework_and_drivers.storage.SessionMemory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class NavigateGameInteractorTest {
+    private static final int WHITE_RATING = 1200;
+    private static final int BLACK_RATING = 1250;
+
     private static final String START =
             "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
     private static final String AFTER_E4 =
@@ -24,8 +28,10 @@ class NavigateGameInteractorTest {
     @BeforeEach
     void setUp() {
         storage = new SessionMemory();
-        storage.setActiveGame(new ChessGame(new ArrayList<>(List.of(START, AFTER_E4, AFTER_E5)),
-                "2026/11", "Alice", "Bob", 1200, 1250));
+        storage.setActiveGame(
+                new ChessGame(
+                new ArrayList<>(List.of(START, AFTER_E4, AFTER_E5)),
+                "2026/11", "Alice", "Bob", WHITE_RATING, BLACK_RATING));
         storage.setUsername("bOB");
         outputs = new ArrayList<>();
         interactor = new NavigateGameInteractor(outputs::add, storage, storage);
