@@ -15,7 +15,8 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 
-public class UserLoader extends JPanel implements LoadUserViewModelListener {
+public final class UserLoader extends JPanel
+        implements LoadUserViewModelListener {
     private static final int INPUT_HEIGHT = 32;
     private static final int INPUT_WIDTH = 200;
     private static final int BUTTON_HEIGHT = 35;

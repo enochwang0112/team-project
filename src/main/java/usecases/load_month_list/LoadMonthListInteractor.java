@@ -1,6 +1,7 @@
 package usecases.load_month_list;
 
-public class LoadMonthListInteractor implements LoadMonthListInputBoundary {
+public final class LoadMonthListInteractor
+        implements LoadMonthListInputBoundary {
     private final LoadMonthListOutputBoundary presenter;
 
     public LoadMonthListInteractor(

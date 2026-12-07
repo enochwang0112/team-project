@@ -5,7 +5,7 @@ import usecases.load_month_list.LoadMonthListOutputData;
 
 import java.util.ArrayList;
 
-public class MonthListPresenter implements LoadMonthListOutputBoundary {
+public final class MonthListPresenter implements LoadMonthListOutputBoundary {
     private final MonthListViewModel viewModel;
 
     public MonthListPresenter(final MonthListViewModel viewModel) {

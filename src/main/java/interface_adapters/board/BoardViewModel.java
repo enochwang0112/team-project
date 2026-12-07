@@ -2,7 +2,7 @@ package interface_adapters.board;
 
 import java.util.ArrayList;
 
-public class BoardViewModel {
+public final class BoardViewModel {
     private final ArrayList<BoardViewModelListener> listeners =
             new ArrayList<>();
 

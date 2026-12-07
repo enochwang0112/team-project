@@ -2,7 +2,7 @@ package interface_adapters.load.load_user;
 
 import java.util.ArrayList;
 
-public class LoadUserViewModel {
+public final class LoadUserViewModel {
     private final ArrayList<LoadUserViewModelListener> listeners =
             new ArrayList<>();
 

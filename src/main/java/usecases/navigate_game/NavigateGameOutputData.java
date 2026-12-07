@@ -1,6 +1,6 @@
 package usecases.navigate_game;
 
-public class NavigateGameOutputData {
+public final class NavigateGameOutputData {
     private final String fenBoardState;
     private final boolean success;
     private final boolean isUserWhite;

@@ -1,6 +1,6 @@
 package usecases.load_user;
 
-public class LoadUserOutputData {
+public final class LoadUserOutputData {
     private final String message;
     private final String username;
     private final boolean success;

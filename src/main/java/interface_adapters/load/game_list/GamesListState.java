@@ -7,7 +7,7 @@ import java.awt.Dimension;
 /**
  * Represents the presentation state for the games list view.
  */
-public class GamesListState extends DefaultViewstate {
+public final class GamesListState extends DefaultViewstate {
     private String[] games;
     private final String gameListInfoText = "Select Game";
     private final String loadGameButtonText = "Load Game";

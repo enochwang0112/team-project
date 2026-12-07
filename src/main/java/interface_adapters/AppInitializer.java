@@ -6,7 +6,7 @@ import usecases.load_user.LoadUserInputData;
 import usecases.navigate_game.NavigateGameInteractor;
 import usecases.storage_interfaces.IGameDataAccess;
 
-public class AppInitializer {
+public final class AppInitializer {
     private final View view;
     private final IGameDataAccess gameDataAccess;
     private final LoadUserInputBoundary loadUserLocalInteractor;

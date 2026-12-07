@@ -2,7 +2,7 @@ package interface_adapters.load.load_user;
 
 import interface_adapters.DefaultViewstate;
 
-public class LoadUserState extends DefaultViewstate {
+public final class LoadUserState extends DefaultViewstate {
     private boolean failFlag;
     private boolean sameUser;
     private String username = "";

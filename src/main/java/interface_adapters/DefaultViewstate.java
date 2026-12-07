@@ -18,59 +18,71 @@ public abstract class DefaultViewstate {
     private Color errorColor = Color.RED;
     private Color warningColor = Color.YELLOW;
 
-    public void setFont(final Font font) {
+    public final void setFont(final Font font) {
         this.font = font;
     }
 
-    public Font getFont() {
+    public final Font getFont() {
         return font;
     }
 
+    /**
+     * Returns the background color. Subclasses that keep their own background
+     * color may override this, and must override {@link #setBackground} too.
+     *
+     * @return the background color
+     */
     public Color getBackground() {
         return background;
     }
 
+    /**
+     * Sets the background color. Subclasses that keep their own background
+     * color may override this, and must override {@link #getBackground} too.
+     *
+     * @param background the new background color
+     */
     public void setBackground(final Color background) {
         this.background = background;
     }
 
-    public Color getForeground() {
+    public final Color getForeground() {
         return foreground;
     }
 
-    public void setForeground(final Color foreground) {
+    public final void setForeground(final Color foreground) {
         this.foreground = foreground;
     }
 
-    public Color getWarningColor() {
+    public final Color getWarningColor() {
         return warningColor;
     }
 
-    public void setWarningColor(final Color warningColor) {
+    public final void setWarningColor(final Color warningColor) {
         this.warningColor = warningColor;
     }
 
-    public Color getSuccessColor() {
+    public final Color getSuccessColor() {
         return successColor;
     }
 
-    public void setSuccessColor(final Color successColor) {
+    public final void setSuccessColor(final Color successColor) {
         this.successColor = successColor;
     }
 
-    public Color getErrorColor() {
+    public final Color getErrorColor() {
         return errorColor;
     }
 
-    public void setErrorColor(final Color errorColor) {
+    public final void setErrorColor(final Color errorColor) {
         this.errorColor = errorColor;
     }
 
-    public Color getInputBackground() {
+    public final Color getInputBackground() {
         return inputBackground;
     }
 
-    public void setInputBackground(final Color inputBackground) {
+    public final void setInputBackground(final Color inputBackground) {
         this.inputBackground = inputBackground;
     }
 }

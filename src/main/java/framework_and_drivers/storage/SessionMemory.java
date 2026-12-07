@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class SessionMemory
+public final class SessionMemory
         implements IGameArchiveStorage, IActiveGameStorage, IUserStorage {
 
     private HashMap<String, List<ChessGame>> gameArchive = new HashMap<>();
