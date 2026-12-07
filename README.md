@@ -31,45 +31,48 @@ Type your Chess.com username and load it. Pick a month, then pick one of the gam
 As a player, I want to load my Chess.com games by entering my username, so that I can find the games I want to look back on.
 
 ### User Story 2
-As a player, I want my games organised by month, so that I can quickly find a game I played at a particular time.
+As a player, I want too see which months I have games in, so that I know which periods I can look back on.
 
 ### User Story 3
-As a player, I want to open a game and see who played it, with their ratings and pictures, so that I know which game I am looking at.
+As a player, I want to see the games I played in a chosen month, so that I can quickly find a game from a particular time.
 
 ### User Story 4
-As a player, I want to step forward and backward through a game, so that I can revisit its key moments.
+As a player, I want to open one of my games from my side of the board, so that I can review it as I played it.
 
 ### User Story 5
-As a player, I want to see which side was winning at each point of the game, so that I can find where the game turned and learn from my mistakes.
+As a player, I want to see both players' names, ratings, and profile pictures, so that I know who I was playing against.
 
 ### User Story 6
-As a player, I want the app to remember my games, so that I can come back later without having to load everything again.
+As a player, I want to step forward and backward through a game, so that I can revisit its key moments.
+
+### User Story 7
+As a player, I want to see which side was winning at each point of the game, so that I can learn from my mistakes.
 
 ---
 
 ## Use Cases
-
+ 
 Each use case follows the lightweight format from the course notes.
-
+ 
 ### Use Case 1: Load a user
-
-**User story:** 1, 6
-
+ 
+**User story:** 1
+ 
 **Primary actor:** Player
-
+ 
 **Preconditions:**
 - None.
-
+ 
 **Trigger:** The player asks to load a Chess.com username, or the player opens the app.
-
+ 
 **Success outcome:** The user's games are loaded and remembered for next time.
-
+ 
 **Main success scenario:**
 1. The player enters a Chess.com username and asks to load it.
 2. The system gets the user's games: the remembered copy if the user was loaded before, otherwise the games from Chess.com, which it then remembers along with this user as the last one loaded.
 3. The system tells the player where the games came from ("Loaded from saved games" or "Downloaded from Chess.com API and saved").
 4. The system shows the user's months (Use Case 7) and the first month's games (Use Case 2).
-
+ 
 **Extensions:**
 - **1a.** The player opens the app, and a user was loaded the last time it was used.
   1. The system uses that username, without the player entering anything.
@@ -83,145 +86,145 @@ Each use case follows the lightweight format from the course notes.
   2. The months, games and last user stay as they were, and the use case ends.
 - **2b.** Some of the user's games use rules the app doesn't support (for example, the Crazyhouse variant), or have no moves.
   1. The system leaves those games out and continues with the rest.
-
+ 
 ### Use Case 2: Show a month's games
-
-**User story:** 2
-
+ 
+**User story:** 3
+ 
 **Primary actor:** Player
-
+ 
 **Preconditions:**
 - A player's games are loaded (Use Case 1).
-
+ 
 **Trigger:** The player chooses a month. The first month is chosen automatically at the end of Use Case 1.
-
+ 
 **Success outcome:** The player sees the games played in the chosen month.
-
+ 
 **Main success scenario:**
 1. The player chooses a month.
 2. The system shows that month's games as a numbered list, each showing the player's name against their opponent's.
-
+ 
 **Extensions:**
 - **2a.** The month has no games.
   1. The list of games stays as it was, and the use case ends.
-
+ 
 ### Use Case 3: Open a game
-
-**User story:** 3
-
+ 
+**User story:** 4
+ 
 **Primary actor:** Player
-
+ 
 **Preconditions:**
 - A month's games are shown (Use Case 2).
-
+ 
 **Trigger:** The player chooses a game and asks to open it.
-
+ 
 **Success outcome:** The board shows the start of the chosen game from the player's side, with both players shown and who is winning.
-
+ 
 **Main success scenario:**
 1. The player chooses a game and asks to open it.
 2. The system shows the game's starting position on the board from the player's side: the player's pieces are at the bottom, so the board is turned around when they played Black.
 3. The system shows the two players (Use Case 4).
 4. The system shows who is winning (Use Case 6).
-
+ 
 **Extensions:**
 - **1a.** No game is chosen.
   1. The board stays as it was, and the use case ends.
-
+ 
 ### Use Case 4: Show the players
-
-**User story:** 3
-
+ 
+**User story:** 5
+ 
 **Primary actor:** Player
-
+ 
 **Preconditions:**
 - A game has just been opened (Use Case 3).
-
+ 
 **Trigger:** A game is opened.
-
+ 
 **Success outcome:** Each player's card shows the right username, rating and picture.
-
+ 
 **Main success scenario:**
 1. The system shows a card for each player, with their username, rating and profile picture.
 2. The system places the player's own card below the board and their opponent's card above it.
-
+ 
 **Extensions:**
 - **1a.** A player has no profile picture, or it can't be shown.
   1. That player's card shows a default picture, and the use case continues.
-
+ 
 ### Use Case 5: Step through a game
-
-**User story:** 4
-
+ 
+**User story:** 6
+ 
 **Primary actor:** Player
-
+ 
 **Preconditions:**
 - A game is open (Use Case 3).
-
+ 
 **Trigger:** The player asks to go to the next or previous move.
-
+ 
 **Success outcome:** The board shows the position after the chosen move, and who is winning in it.
-
+ 
 **Main success scenario:**
 1. The player asks to go forward or back by one move (one player's turn).
 2. The system shows the new position on the board.
 3. The system shows who is winning in the new position (Use Case 6).
-
+ 
 **Extensions:**
 - **1a.** The game is already at its start (going back) or its end (going forward).
   1. The board stays as it was, and the use case ends.
-
+ 
 ### Use Case 6: Show who is winning
-
-**User story:** 5
-
+ 
+**User story:** 7
+ 
 **Primary actor:** Player
-
+ 
 **Supporting actor:** A chess computer (an online service that judges chess positions)
-
+ 
 **Preconditions:**
 - A position is shown on the board.
-
+ 
 **Trigger:** A game is opened (Use Case 3), or the player moves through it (Use Case 5).
-
+ 
 **Success outcome:** The bar beside the board shows which side is ahead in the position on the board, and by how much.
-
+ 
 **Main success scenario:**
 1. The system has the chess computer judge the position on the board.
 2. The system fills the bar beside the board with white and black: the more of the bar a colour fills, the bigger that side's advantage.
-
+ 
 **Extensions:**
 - **1a.** The chess computer can't be reached (for example, there is no internet connection).
   1. The bar stays as it was, and the use case ends.
 - **2a.** One side can force checkmate.
   1. The system fills the bar completely with that side's colour.
-
+ 
 ### Use Case 7: Show the months
-
+ 
 **User story:** 2
-
+ 
 **Primary actor:** Player
-
+ 
 **Preconditions:**
 - None.
-
+ 
 **Trigger:** Use Case 1 finishes trying to load a player's games.
-
+ 
 **Success outcome:** The player sees every month in which they have games.
-
+ 
 **Main success scenario:**
 1. The system lists the months in which the player has games, oldest first.
-
+ 
 **Extensions:**
 - **1a.** The player's games could not be loaded (Use Case 1, extension 2a).
   1. The list of months stays as it was, and the use case ends.
-
+ 
 ---
-
+ 
 ## Minimal Viable Product (MVP)
-
+ 
 All seven use cases are part of the MVP:
-
+ 
 | Team Member | Leads | Also responsible for |
 |-------------|-------|----------------------|
 | Caleb Chang | Use Case 1: Load a user; Use Case 7: Show the months | Choosing between saved games and Chess.com |
@@ -229,9 +232,9 @@ All seven use cases are part of the MVP:
 | Enoch Wang | Use Case 3: Open a game; Use Case 4: Show the players | The main window's layout |
 | Samuele Bonardi | Use Case 5: Step through a game | Starting the app and connecting its parts |
 | Ryan Chan | Use Case 6: Show who is winning | Getting data from Chess.com and the chess computer |
-
+ 
 For each use case, its lead writes the code that carries it out and the parts of the window that start it and show its result.
-
+ 
 ---
 
 ## Entities
