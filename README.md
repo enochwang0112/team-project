@@ -279,18 +279,6 @@ For each use case, its lead writes the code that carries it out and the parts of
 
 ---
 
-## Design Diagrams
-
-### UML Class Diagram
-
-To be added.
-
-### Sequence Diagrams
-
-To be added.
-
----
-
 ## How to Run
 
 1. Install JDK 11 or newer (the project targets Java 11).
@@ -299,3 +287,5 @@ To be added.
 4. Enter a public Chess.com username and click "Load Archives". The first load downloads every month of games, so it can take a few seconds for players with many games.
 
 The app needs an internet connection to download games, profile pictures and evaluations. Saved games are stored in a `data/` folder in the project directory.
+
+Don't step through moves too quickly. Each move asks the Stockfish Online API for an evaluation, and too many requests in a short time get rate limited, so the evaluation bar stops updating for a while.
